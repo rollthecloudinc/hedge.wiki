@@ -1,1 +1,1 @@
-This document will discuss the additional template functions available to go templates.
+This document will discuss the additional template functions available to go templates used to create SQL queries and JSON structures.
