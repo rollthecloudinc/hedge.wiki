@@ -1,0 +1,1 @@
+This document will discuss the additional template functions available to go templates.
