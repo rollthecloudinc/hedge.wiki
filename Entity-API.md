@@ -1,4 +1,4 @@
-The entity api is intended to manage persistence and search of all entities across the corporation. A single fluent interface decoupled from specific interface implementations of persistence and search mechanisms.
+The entity api is intended to manage persistence and search of all entities across the corporation. A single fluent interface decoupled from specific interface implementations of persistence and search mechanisms. This interface is inspired by the [Drupal entity API](https://www.drupal.org/docs/drupal-apis/entity-api/introduction-to-entity-api-in-drupal-8).
 
 ```go
 type Manager interface {
