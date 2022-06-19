@@ -1,6 +1,6 @@
 ## Add New Library
 
-New libraries need to added using gazelle.
+New libraries are added using gazelle.
 
 ```bash
 bazel run //:gazelle -- update-repos github.com/awslabs/aws-lambda-go-api-proxy
