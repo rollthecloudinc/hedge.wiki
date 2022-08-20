@@ -1,0 +1,1 @@
+Distributed data store across multiple clouds with aggressive sustainability policies.
