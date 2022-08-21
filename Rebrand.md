@@ -4,7 +4,7 @@ Serverless highly available, auto scaling, low latency, performant app services 
 
 GitHub 
 
-Media storage
+# Media management 
 
 Github
 
