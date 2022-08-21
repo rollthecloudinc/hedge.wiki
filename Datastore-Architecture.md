@@ -3,15 +3,17 @@ flowchart TB
 druidA-->apigateway
 druidB-->apigateway
 druidC-->apigateway
-apigateway-->repoA
-apigateway-->repoB
-apigateway-->repoC
-apigateway-->repoD
-apigateway-->repoE
-apigateway-->repoF
+apigateway-->lambda
+lambda-->repoA
+lambda-->repoB
+lambda-->repoC
+lambda-->repoD
+lambda-->repoE
+lambda-->repoF
 subgraph Verti-go
 subgraph AWS
 apigateway
+lambda
 end
 subgraph Github
 subgraph Outside Org 2
