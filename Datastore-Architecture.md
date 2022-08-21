@@ -4,7 +4,9 @@ druidA-->apigateway
 druidB-->apigateway
 druidC-->apigateway
 apigateway-->lambda
-opensearch-->lambda
+nodeA-->lambda
+nodeB-->lambda
+nodeC-->lambda
 lambda-->repoA
 lambda-->repoB
 lambda-->repoC
@@ -15,7 +17,11 @@ subgraph Verti-go
 subgraph AWS
 apigateway
 lambda
-opensearch
+subgraph Opensearch
+nodeA
+nodeB
+nodeC
+end
 end
 subgraph Github
 subgraph User
