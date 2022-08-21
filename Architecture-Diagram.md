@@ -2,6 +2,12 @@
 
 ## Druid Site
 
+### Assets
+
+* HTML File
+* JavaScript File
+* CSS File
+
 ## Opensearch Node
 
 ### Assets
