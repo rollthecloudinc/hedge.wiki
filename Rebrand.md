@@ -38,3 +38,4 @@ Terms:
 * slice
 * impression
 * reduce
+* ascend
