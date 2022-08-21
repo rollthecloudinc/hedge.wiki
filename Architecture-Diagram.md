@@ -8,7 +8,7 @@
 * JavaScript File
 * CSS File
 
-## User Pool
+## Cognito User Pool
 
 ### Assets
 
