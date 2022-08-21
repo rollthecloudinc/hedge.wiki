@@ -1,5 +1,8 @@
 ```mermaid
 flowchart TB
+druidA-->vertigo
+druidB-->vertigo
+druidC-->vertigo
 vertigo-->storeA1
 vertigo-->storeA2
 vertigo-->storeA3
