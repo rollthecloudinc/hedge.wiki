@@ -15,3 +15,7 @@ AWS keyspaces
 # Resource Governance
 
 AWS keyspaces
+
+# Authentication
+
+AWS cognito
