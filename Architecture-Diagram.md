@@ -1,5 +1,8 @@
 ```mermaid
 flowchart TB
+staticwebapps-->druidA
+staticwebapps-->druidB
+staticwebapps-->druidC
 druidA-->apigateway
 druidB-->apigateway
 druidC-->apigateway
@@ -32,6 +35,9 @@ subgraph Browser
 druidA
 druidB
 druidC
+end
+subgraph Azure
+staticwebapps
 end
 subgraph Verti-go
 subgraph AWS
