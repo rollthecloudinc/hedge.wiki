@@ -16,11 +16,11 @@ apigateway
 lambda
 end
 subgraph Github
-subgraph Outside Org 2
+subgraph User
 repoF
 repoE
 end
-subgraph Outside Org 1
+subgraph Org
 repoD
 end
 subgraph RollTheCloud Org
