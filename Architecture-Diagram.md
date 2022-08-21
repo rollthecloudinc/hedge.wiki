@@ -4,7 +4,20 @@
 
 ## Opensearch Node
 
+### Assets
+
+* index
+* document
+* field
+
 ## Github Repo
+
+### Assets
+
+* json file
+* image file
+* video file
+* audio file
 
 ## Cassandra Table
 
