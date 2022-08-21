@@ -4,6 +4,7 @@ druidA-->apigateway
 druidB-->apigateway
 druidC-->apigateway
 apigateway-->lambda
+lambda-->opensearch
 lambda-->repoA
 lambda-->repoB
 lambda-->repoC
