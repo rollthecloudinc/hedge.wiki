@@ -98,19 +98,9 @@ end
 
 ```mermaid
 erDiagram
-SiteResource {
-  site string
-  resource string
-  id string
-}
-UserResource {
+Resource {
   user string
-  resource string
-  id string
-  op string
-}
-GroupResource {
-  group string
+  type string
   resource string
   id string
   op string
