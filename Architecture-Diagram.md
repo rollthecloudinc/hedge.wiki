@@ -1,5 +1,5 @@
 ```mermaid
-flowchart BT
+flowchart TB
 druidA-->apigateway
 druidB-->apigateway
 druidC-->apigateway
@@ -67,18 +67,24 @@ end
 subgraph Github
 subgraph Site C
 buildC
+subgraph Data Store
 objectsC
+end
 siteC
 end
 subgraph Site B
 buildB
+subgraph Data Store
 objectsB
+end
 siteB
 end
 subgraph Site A
 buildA
+subgraph Data Store
 objectsA1
 objectsA2
+end
 siteA
 end
 end
