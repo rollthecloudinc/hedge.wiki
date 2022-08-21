@@ -33,7 +33,7 @@ druidA
 druidB
 druidC
 end
-subgraph Verti-go
+subgraph Cloud
 subgraph AWS
 userpool
 apigateway
