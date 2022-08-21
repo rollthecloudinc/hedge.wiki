@@ -109,4 +109,10 @@ UserResource {
   id string
   op string
 }
+GroupResource {
+  group string
+  resource string
+  id string
+  op string
+}
 ```
