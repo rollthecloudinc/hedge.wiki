@@ -94,3 +94,10 @@ end
 2. Can user access requested resource
 3. Can user execute operation on resource
 4. Can user execute operation on resource asset
+
+```mermaid
+erDiagram
+Resource {
+  site string
+}
+```
