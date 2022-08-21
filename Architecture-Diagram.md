@@ -99,8 +99,12 @@ end
 erDiagram
 SiteResource {
   site string
+  resource string
+  uuid string
 }
 UserResource {
   user string
+  resource string
+  uuid string
 }
 ```
