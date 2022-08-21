@@ -97,7 +97,10 @@ end
 
 ```mermaid
 erDiagram
-Resource {
+SiteResource {
   site string
+}
+UserResource {
+  user string
 }
 ```
