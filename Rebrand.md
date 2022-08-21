@@ -1,4 +1,4 @@
-Distributed data store across multiple clouds with aggressive sustainability policies.
+Serverless highly available, auto scaling, low latency, performant data store distributed across clouds devoted to tech sustainability.
 
 # Object storage
 
