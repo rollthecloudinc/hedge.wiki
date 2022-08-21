@@ -22,13 +22,15 @@ tables-->lambda
 nodeA-->lambda
 nodeB-->lambda
 nodeC-->lambda
-siteA-->objectsA
+siteA-->objectsA1
+siteA-->objectsA2
 siteB-->objectsB
 siteC-->objectsC
 siteA-->buildA
 siteB-->buildB
 siteC-->buildC
-lambda-->objectsA
+lambda-->objectsA1
+lambda-->objectsA2
 lambda-->objectsB
 lambda-->objectsC
 buildA-->staticwebapps
@@ -75,7 +77,8 @@ siteB
 end
 subgraph Site A
 buildA
-objectsA
+objectsA1
+objectsA2
 siteA
 end
 end
