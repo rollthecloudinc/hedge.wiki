@@ -27,3 +27,11 @@ AWS cognito
 # Hosting
 
 Azure static web apps
+
+—————-
+
+
+Terms:
+
+* lower
+* dent
