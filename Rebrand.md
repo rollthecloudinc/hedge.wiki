@@ -4,6 +4,10 @@ Serverless highly available, auto scaling, low latency, performant app services 
 
 GitHub 
 
+Media storage
+
+Github
+
 # Search
 
 AWS open search
