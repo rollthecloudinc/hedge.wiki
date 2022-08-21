@@ -63,3 +63,10 @@ end
 end
 end
 ```
+
+# Governance
+
+1. Can site access requested resource. 
+2. Can user access requested resource
+3. Can user execute operation on resource
+4. Can user execute operation on resource asset
