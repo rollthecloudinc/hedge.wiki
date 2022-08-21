@@ -6,6 +6,8 @@
 
 ## Github Repo
 
+## Cassandra Table
+
 ```mermaid
 flowchart TB
 druidA-->apigateway
