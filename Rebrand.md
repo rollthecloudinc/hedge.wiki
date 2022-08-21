@@ -36,3 +36,4 @@ Terms:
 * lower
 * dent
 * slice
+* impression
