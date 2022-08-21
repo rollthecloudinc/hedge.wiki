@@ -1,5 +1,5 @@
 ```mermaid
-flowchart TB
+flowchart BT
 druidA-->apigateway
 druidB-->apigateway
 druidC-->apigateway
@@ -22,12 +22,18 @@ tables-->lambda
 nodeA-->lambda
 nodeB-->lambda
 nodeC-->lambda
-lambda-->repoA
-lambda-->repoB
-lambda-->repoC
-lambda-->repoD
-lambda-->repoE
-lambda-->repoF
+siteA-->objectsA
+siteB-->objectsB
+siteC-->objectsC
+siteA-->buildA
+siteB-->buildB
+siteC-->buildC
+lambda-->objectsA
+lambda-->objectsB
+lambda-->objectsC
+buildA-->staticwebapps
+buildB-->staticwebapps
+buildC-->staticwebapps
 subgraph Browser
 druidA
 druidB
@@ -57,17 +63,20 @@ druidB-->staticwebapps
 druidC-->staticwebapps
 end
 subgraph Github
-subgraph User
-repoF
-repoE
+subgraph Site C
+buildC
+objectsC
+siteC
 end
-subgraph Org
-repoD
+subgraph Site B
+buildB
+objectsB
+siteB
 end
-subgraph RollTheCloud Org
-repoC
-repoB
-repoA
+subgraph Site A
+buildA
+objectsA
+siteA
 end
 end
 end
