@@ -3,6 +3,15 @@ flowchart TB
 druidA-->apigateway
 druidB-->apigateway
 druidC-->apigateway
+druidA-->nodeA
+druidA-->nodeB
+druidA-->nodeC
+druidB-->nodeA
+druidB-->nodeB
+druidB-->nodeC
+druidC-->nodeA
+druidC-->nodeB
+druidC-->nodeC
 apigateway-->lambda
 nodeA-->lambda
 nodeB-->lambda
@@ -13,7 +22,7 @@ lambda-->repoC
 lambda-->repoD
 lambda-->repoE
 lambda-->repoF
-subgraph Azure
+subgraph Browser
 druidA
 druidB
 druidC
