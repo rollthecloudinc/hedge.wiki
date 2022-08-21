@@ -13,6 +13,11 @@ lambda-->repoC
 lambda-->repoD
 lambda-->repoE
 lambda-->repoF
+subgraph Azure
+druidA
+druidB
+druidC
+end
 subgraph Verti-go
 subgraph AWS
 apigateway
