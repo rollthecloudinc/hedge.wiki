@@ -23,3 +23,7 @@ AWS keyspaces
 # Authentication
 
 AWS cognito
+
+# Hosting
+
+Azure static web apps
