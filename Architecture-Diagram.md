@@ -1,3 +1,9 @@
+# Resources
+
+## Opensearch Node
+
+## Github Repo
+
 ```mermaid
 flowchart TB
 druidA-->apigateway
