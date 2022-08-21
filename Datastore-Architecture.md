@@ -16,6 +16,6 @@ storeB1
 end
 subgraph Site C
 storeC1
-storeC1
+storeC2
 end
 ```
