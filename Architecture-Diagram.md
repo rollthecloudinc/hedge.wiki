@@ -1,6 +1,6 @@
 # Resources
 
-## Druid
+## Druid Site
 
 ## Opensearch Node
 
