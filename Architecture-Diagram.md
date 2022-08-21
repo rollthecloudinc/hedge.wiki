@@ -100,11 +100,11 @@ erDiagram
 SiteResource {
   site string
   resource string
-  uuid string
+  id string
 }
 UserResource {
   user string
   resource string
-  uuid string
+  id string
 }
 ```
