@@ -8,6 +8,12 @@
 * JavaScript File
 * CSS File
 
+## User Pool
+
+### Assets
+
+* users
+
 ## Opensearch Node
 
 ### Assets
