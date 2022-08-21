@@ -1,8 +1,5 @@
 ```mermaid
 flowchart TB
-staticwebapps-->druidA
-staticwebapps-->druidB
-staticwebapps-->druidC
 druidA-->apigateway
 druidB-->apigateway
 druidC-->apigateway
@@ -36,9 +33,6 @@ druidA
 druidB
 druidC
 end
-subgraph Azure
-staticwebapps
-end
 subgraph Verti-go
 subgraph AWS
 userpool
@@ -56,6 +50,11 @@ nodeA
 nodeB
 nodeC
 end
+end
+subgraph Azure
+druidA-->staticwebapps
+druidB-->staticwebapps
+druidC-->staticwebapps
 end
 subgraph Github
 subgraph User
