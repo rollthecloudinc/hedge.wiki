@@ -94,6 +94,7 @@ end
 2. Can user access requested resource
 3. Can user execute operation on resource
 4. Can user execute operation on resource asset
+5. Does operation have specific restrictions / limitations for the user
 
 ```mermaid
 erDiagram
