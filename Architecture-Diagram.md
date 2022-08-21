@@ -12,7 +12,7 @@
 
 ### Assets
 
-* users
+* user
 
 ## Opensearch Node
 
