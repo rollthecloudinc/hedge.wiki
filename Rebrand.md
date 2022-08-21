@@ -11,3 +11,7 @@ AWS open search
 # Chat
 
 AWS keyspaces
+
+# Resource Governance
+
+AWS keyspaces
