@@ -35,3 +35,4 @@ Terms:
 
 * lower
 * dent
+* slice
