@@ -106,5 +106,6 @@ UserResource {
   user string
   resource string
   id string
+  op string
 }
 ```
