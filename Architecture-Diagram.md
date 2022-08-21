@@ -43,6 +43,9 @@ flowchart TB
 druidA-->apigateway
 druidB-->apigateway
 druidC-->apigateway
+druidA-->identitypool
+druidB-->identitypool
+druidC-->identitypool
 druidA-->nodeA
 druidA-->nodeB
 druidA-->nodeC
@@ -53,6 +56,8 @@ druidC-->nodeA
 druidC-->nodeB
 druidC-->nodeC
 apigateway-->lambda
+userpool-->lambda
+identitypool-->userpool
 nodeA-->lambda
 nodeB-->lambda
 nodeC-->lambda
@@ -69,8 +74,13 @@ druidC
 end
 subgraph Verti-go
 subgraph AWS
+userpool
 apigateway
 lambda
+subgraph Cognito
+userpool
+identitypool
+end
 subgraph Opensearch
 nodeA
 nodeB
