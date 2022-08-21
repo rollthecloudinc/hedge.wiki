@@ -18,7 +18,7 @@ druidC-->nodeC
 apigateway-->lambda
 userpool-->lambda
 identitypool-->userpool
-tableA-->lambda
+tables-->lambda
 nodeA-->lambda
 nodeB-->lambda
 nodeC-->lambda
@@ -39,7 +39,7 @@ userpool
 apigateway
 lambda
 subgraph Keyspaces
-tableA
+tables
 end
 subgraph Cognito
 userpool
