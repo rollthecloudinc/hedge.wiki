@@ -27,6 +27,11 @@
 
 ## Cassandra Table
 
+### Assets
+
+* Table
+* Row
+
 ```mermaid
 flowchart TB
 druidA-->apigateway
