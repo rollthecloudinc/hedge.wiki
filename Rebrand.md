@@ -37,3 +37,4 @@ Terms:
 * dent
 * slice
 * impression
+* reduce
