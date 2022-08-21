@@ -1,16 +1,17 @@
 ```mermaid
 flowchart TB
-druidA-->vertigo
-druidB-->vertigo
-druidC-->vertigo
-vertigo-->repoA1
-vertigo-->repoA2
-vertigo-->repoA3
-vertigo-->repoB1
-vertigo-->repoC1
-vertigo-->repoC2
+druidA-->apigateway
+druidB-->apigateway
+druidC-->apigateway
+apigateway-->repoA1
+apigateway-->repoA2
+apigateway-->repoA3
+apigateway-->repoB1
+apigateway-->repoC1
+apigateway-->repoC2
+subgraph Verti-go
 subgraph AWS
-vertigo
+apigateway
 end
 subgraph Github
 subgraph Cluster C
@@ -24,6 +25,7 @@ subgraph Cluster A
 repoA1
 repoA2
 repoA3
+end
 end
 end
 ```
