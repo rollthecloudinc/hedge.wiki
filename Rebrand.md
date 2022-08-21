@@ -2,11 +2,11 @@ Serverless highly available, auto scaling, low latency, performant app services 
 
 # Object storage
 
-GitHub 
+GitHub or AWS s3
 
 # Media management 
 
-Github
+Github or AWS s3
 
 # Search
 
