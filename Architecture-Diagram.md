@@ -145,7 +145,7 @@ Resource {
   user string
   type string
   resource string
-  id string
+  asset string
   op string
 }
 ```
