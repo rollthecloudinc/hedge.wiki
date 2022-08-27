@@ -16,7 +16,7 @@ lambda-->repository[Repository]
 end;
 ```
 
-## Access Model A
+## Access Model A-A
 
 Devices can request the current version of files through a Github pages website.
 
@@ -30,7 +30,7 @@ device<-->pages[Pages Site]
 end;
 ```
 
-## Access Model B
+## Access Model A-B
 
 Devices can circumvent cache and/or request any version of a file inside Github repository.
 
