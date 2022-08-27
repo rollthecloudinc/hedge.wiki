@@ -30,6 +30,7 @@ end;
 * Audit Logging
 * File Metadata Management
 * Search Indexing
+* Notifications
 
 ## Access Model A-A
 
