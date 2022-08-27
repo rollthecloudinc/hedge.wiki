@@ -1,4 +1,4 @@
-Verti-go transforms github into a powerful feature rich data store.
+We have rolled our own highly available, inexpensive, low latency, scalable data store supported by the industries leading cloud solutions and programming languages.
 
 tech stack:
 * Github
