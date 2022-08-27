@@ -76,3 +76,20 @@ subgraph AWS;
 device<-->opensearch[Open Search]
 end;
 ```
+
+## Search Model A-B
+
+Device queries open search indirectly through lambda.
+
+```mermaid
+flowchart LR
+subgraph Client;
+device
+end;
+subgraph Server;
+device<-->lambda[Lambda]
+end;
+subgraph AWS;
+lambda<-->opensearch[Open search]
+end;
+```
