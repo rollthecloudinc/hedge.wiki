@@ -16,7 +16,7 @@ lambda-->repository[Repository]
 end;
 ```
 
-## Access Model
+## Access Model A
 
 Devices can request the current version of files through a Github pages website.
 
@@ -27,5 +27,22 @@ device[Device]
 end;
 subgraph Github;
 device<-->pages[Pages Site]
+end;
+```
+
+## Access Model B
+
+Devices can circumvent cache and/or request any version of a file inside Github repository.
+
+```mermaid
+flowchart LR
+subgraph Client;
+device
+end;
+subgraph Server;
+device<-->lambda[Lambda]
+end;
+subgraph Github;
+lambda<-->repository[Repository]
 end;
 ```
