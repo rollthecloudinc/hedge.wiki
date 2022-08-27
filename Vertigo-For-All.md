@@ -1,1 +1,1 @@
-This initiative will be making verti-go easily accessible to all including those with their own repositories not managed by rtc.
+This initiative will be making verti-go easily accessible to all including those with their own repositories not managed by rtc. Vertigo was built to serve the needs of druid cloud. However, it can now serve needs of those building apps outside of druid.
