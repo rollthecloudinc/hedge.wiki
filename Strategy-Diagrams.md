@@ -23,6 +23,8 @@ end;
 ### Responsibilities
 * File Compliance/Validation
 * Operation Authorization/Governance
+* Audit Logging
+* File Metadata Management
 
 ## Access Model A-A
 
