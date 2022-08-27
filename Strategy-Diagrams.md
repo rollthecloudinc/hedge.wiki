@@ -2,8 +2,9 @@ Verti-go transforms github into a NoSQL database.
 
 ## Storage Model A
 
-1. Client sends JSON or Media file to the server
-2. Server commits JSON or Media file to Github repository
+1. Client sends JSON or Media file to the server.
+2. Server commits JSON or Media file to Github repository.
+3. Server indexing file and/or extracted metadata inside AWS opensearch.
 
 ```mermaid
 flowchart LR
@@ -17,6 +18,9 @@ png-->lambda[Lambda]
 end;
 subgraph Github;
 lambda-->repository[Repository]
+end;
+subgraph AWS;
+lambda-->opensearch[Open Search]
 end;
 ```
 
