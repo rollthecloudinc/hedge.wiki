@@ -1,3 +1,5 @@
+The client sends JSON file to the server 
+
 ```mermaid
 flowchart LR
 subgraph Client;
