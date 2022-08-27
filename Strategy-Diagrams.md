@@ -25,6 +25,7 @@ end;
 * Operation Authorization/Governance
 * Audit Logging
 * File Metadata Management
+* Search Indexing
 
 ## Access Model A-A
 
