@@ -1,4 +1,4 @@
-## Object Store Model
+## Storage Model
 
 1. Client sends JSON file to the server
 2. Server commits JSON file to Github repository
@@ -13,5 +13,17 @@ json-->lambda[Lambda]
 end;
 subgraph Github;
 lambda-->repository[Repository]
+end;
+```
+
+## Access Model
+
+```mermaid
+flowchart LR
+subgraph Client;
+device[Device]
+end;
+subgraph Github;
+device<-->pages[Pages Site]
 end;
 ```
