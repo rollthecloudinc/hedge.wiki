@@ -95,3 +95,17 @@ subgraph AWS;
 lambda<-->opensearch[Open search]
 end;
 ```
+
+## Notification Model A-A
+
+Devices can subscribe to actions carried out and be notified in real time without polling.
+
+```mermaid
+flowchart LR
+subgraph Client;
+device
+end;
+subgraph Server;
+lambda[Lambda]-->device
+end;
+```
