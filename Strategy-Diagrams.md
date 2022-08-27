@@ -1,5 +1,3 @@
-The client sends JSON file to the server 
-
 ## Object Store Model
 
 1. Client sends JSON file to the server
