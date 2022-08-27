@@ -20,6 +20,10 @@ lambda-->repository[Repository]
 end;
 ```
 
+### Responsibilities
+* File Compliance/Validation
+* Operation Authorization/Governance
+
 ## Access Model A-A
 
 Devices can request the current version of files through a Github pages website.
