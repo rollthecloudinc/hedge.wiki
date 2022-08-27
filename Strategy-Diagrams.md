@@ -62,3 +62,17 @@ subgraph Github;
 lambda<-->repository[Repository]
 end;
 ```
+
+## Search Model A-A
+
+Device queries open search directly and open search responds with results of search.
+
+```mermaid
+flowchart LR
+subgraph Client;
+device
+end;
+subgraph AWS;
+device<-->opensearch[Open Search]
+end;
+```
