@@ -18,6 +18,8 @@ end;
 
 ## Access Model
 
+Devices can request the current version of files through a Github pages website.
+
 ```mermaid
 flowchart LR
 subgraph Client;
