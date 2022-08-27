@@ -4,7 +4,7 @@ subgraph Client;
 json[JSON]
 end;
 subgraph Server;
-json-->lambda
+json-->lambda[Lambda]
 end;
 subgraph Github;
 lambda-->repository[Repository]
