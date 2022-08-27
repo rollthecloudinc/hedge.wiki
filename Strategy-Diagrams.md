@@ -1,9 +1,9 @@
 ```mermaid
 flowchart LR
-subgraph Druid;
+subgraph Client;
 json[JSON]
 end;
-subgraph Vertigo;
+subgraph Server;
 json-->lambda
 end;
 subgraph Github;
