@@ -1,4 +1,4 @@
-Verti-go transforms github into a NoSQL database.
+Verti-go transforms github into a powerful feature rich data store.
 
 ## Storage Model A
 
