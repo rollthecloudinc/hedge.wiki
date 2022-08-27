@@ -98,7 +98,7 @@ end;
 
 ## Notification Model A-A
 
-Subscribed devices are notified of actions carried out without using polling.
+Subscribed devices are notified of actions carried out without polling.
 
 ```mermaid
 flowchart LR
