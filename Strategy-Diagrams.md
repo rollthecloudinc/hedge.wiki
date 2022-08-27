@@ -1,4 +1,4 @@
-We have rolled our own highly available, inexpensive, low latency, scalable data store supported by the industries leading cloud solutions and programming languages.
+We have rolled our own highly available, inexpensive, low latency, scalable data store supported by the industries leading cloud solutions and programming languages. Our datastore operates with low impact on the environment only using the most performant programming languages and vendors dedicated to web sustainability.
 
 tech stack:
 * Github
