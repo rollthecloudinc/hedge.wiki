@@ -6,7 +6,7 @@ tech stack: Git, Github, AWS, OpenSearch, ApiGateway, Lambda, Go
 
 1. Client sends JSON or Media file to the server.
 2. Server commits JSON or Media file to Github repository.
-3. Server indexes file and/or extracted metadata inside AWS opensearch.
+3. [Optional] Server indexes file and/or extracted metadata inside AWS opensearch.
 
 ```mermaid
 flowchart LR
