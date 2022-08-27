@@ -1,0 +1,1 @@
+This initiative will be making verti-go easily accessible to all including those with their own repositories not managed by rtc.
