@@ -1,3 +1,5 @@
+Verti-go transforms github into a NoSQL database.
+
 ## Storage Model A
 
 1. Client sends JSON file to the server
