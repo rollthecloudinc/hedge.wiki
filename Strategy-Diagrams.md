@@ -1,5 +1,13 @@
 Verti-go transforms github into a powerful feature rich data store.
 
+tech stack:
+* Github
+* AWS
+* OpenSearch
+* ApiGateway
+* Lambda
+* Go
+
 ## Storage Model A
 
 1. Client sends JSON or Media file to the server.
