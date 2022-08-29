@@ -112,4 +112,4 @@ end;
 
 ## Enhanced Sustainability Model A-A
 
-Github repo can be easily connected with azure static web apps, cloudflare, aws s3, etc. and distributed globally via CDN.
+Github repo can be easily connected with azure static web apps, cloudflare, aws s3, etc. and distributed closer to end users via CDNs.
