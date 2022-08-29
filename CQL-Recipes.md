@@ -7,3 +7,5 @@ Create resource permission.
 ```CQL
 INSERT INTO "ClassifiedsDev".resources2 (user,type,resource,asset,op,created) VALUES ('e36b42fe-b09c-4514-a519-e178bb52957e',0,0,'rollthecloudinc/rtc', 1, toTimeStamp(NOW()));
 ```
+
+NOTE: **resources2** is the proper table not resources.
