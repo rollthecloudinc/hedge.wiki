@@ -16,6 +16,14 @@ When using go get update all.
 bazel run //:gazelle -- update-repos -from_file=go.mod
 ```
 
+# Deploy
+
+## prod
+
+```bash
+sls deploy --aws-profile prod --stage prod
+```
+
 ## Resources
 
 * https://developpaper.com/go-uses-dynamic-link-library-shared-link-library-to-compile-and-generate-dynamic-link-executable/
