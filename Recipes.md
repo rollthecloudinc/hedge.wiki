@@ -24,6 +24,14 @@ bazel run //:gazelle -- update-repos -from_file=go.mod
 sls deploy --aws-profile prod --stage prod
 ```
 
+# Emails
+
+Create email template in ses
+
+```bash
+aws ses create-template --cli-input-json file://email_templates/mytemplate.json --region us-east-1
+```
+
 ## Resources
 
 * https://developpaper.com/go-uses-dynamic-link-library-shared-link-library-to-compile-and-generate-dynamic-link-executable/
