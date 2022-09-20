@@ -20,7 +20,7 @@ sequenceDiagram
   Vertigo->>Cognito: Force password reset
   Note over Vertigo, Cognito: Users required to change temporary password upon first login
   Cognito-->>Vertigo: Password reset forced
-  Vertigo->>SES: Send registration email
-  Note over Vertigo, SES: Includes instructions to login and temporary password
-  SES-->>Vertigo: Registration email sent 
+  Vertigo->>SES: Send transactional email
+  Note over Vertigo, SES: Email includes instructions to login and temporary password
+  SES-->>Vertigo: Transactional email sent 
 ```
