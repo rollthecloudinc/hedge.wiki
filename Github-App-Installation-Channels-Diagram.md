@@ -3,6 +3,7 @@ The below diagram describes the service communication channel during installatio
 ```mermaid
 sequenceDiagram
   Vertigo->>Github: Exchange access
+  Note over Vertigo, Github: Redirect from Github provides access code.
   Github-->>Vertigo: Access Token
   Vertigo->>Github: Get user
   Github-->>Vertigo: User Info
