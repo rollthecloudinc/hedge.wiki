@@ -25,4 +25,4 @@ sequenceDiagram
   SES-->>Vertigo: Transactional email sent 
 ```
 
-When user exists check whether name and email match. When name and email match update custom attributes with new tokens.
+When user exists check whether name and email match. When name and email match update custom attributes with new tokens. If email matches existing user I think it is safe to assume that user maps to the Github user although the name will not match between the two.
