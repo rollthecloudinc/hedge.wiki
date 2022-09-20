@@ -15,8 +15,8 @@ sequenceDiagram
   Cognito-->>Vertigo: User Info
   Vertigo->>Cognito: Force email verification
   Cognito-->>Vertigo: Email verification forced
-  Vertigo->>Cognito: Confirm User Signup
-  Cognito-->>Vertigo: Signup Confirmed
+  Vertigo->>Cognito: Force user confirmation
+  Cognito-->>Vertigo: User confirmation forced
   Vertigo->>Cognito: Force password reset
   Note over Vertigo, Cognito: Users required to change temporary password upon first login
   Cognito-->>Vertigo: Password reset forced
