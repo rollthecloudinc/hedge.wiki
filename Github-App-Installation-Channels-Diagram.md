@@ -18,6 +18,7 @@ sequenceDiagram
   Cognito-->>Vertigo: Signup Confirmed
   Vertigo->>Cognito: Force password reset
   Cognito-->>Vertigo: Password reset forced
-  Vertigo->>SES: Send temporary password email
-  SES-->>Vertigo: Temporary password email sent
+  Vertigo->>SES: Send registration email
+  Note over Vertigo, SES: Includes instructions to login and temporary password
+  SES-->>Vertigo: Registration email sent 
 ```
