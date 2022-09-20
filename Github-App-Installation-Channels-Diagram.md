@@ -1,4 +1,4 @@
-The below diagram describes the service communication channel during installation of the Github app.
+The below diagram describes the service communication channel during installation of the Github app. The flow effectively creates a cognito user from the Github user using a temporary password and sends an an email with further instructions to login and change the temporary password.
 
 ```mermaid
 sequenceDiagram
