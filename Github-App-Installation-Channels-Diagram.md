@@ -13,8 +13,9 @@ sequenceDiagram
   Vertigo->>Cognito: Signup User
   Note over Vertigo, Cognito: Include githubAccessToken and githubRefreshToken as custom attributes
   Cognito-->>Vertigo: User Info
-  Vertigo->>Cognito: Set Email verified
-  Cognito-->>Vertigo: Email Verified
+  Vertigo->>Cognito: Force email verification
+  Note over Vertigo, Cognito: Set email verified to true so that user can login without manual flow
+  Cognito-->>Vertigo: Email verification forced
   Vertigo->>Cognito: Confirm User Signup
   Cognito-->>Vertigo: Signup Confirmed
   Vertigo->>Cognito: Force password reset
