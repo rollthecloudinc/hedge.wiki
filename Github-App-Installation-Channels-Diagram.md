@@ -18,6 +18,7 @@ sequenceDiagram
   Vertigo->>Cognito: Confirm User Signup
   Cognito-->>Vertigo: Signup Confirmed
   Vertigo->>Cognito: Force password reset
+  Note over Vertigo, Cognito: Users required to change temporary password upon first login
   Cognito-->>Vertigo: Password reset forced
   Vertigo->>SES: Send registration email
   Note over Vertigo, SES: Includes instructions to login and temporary password
