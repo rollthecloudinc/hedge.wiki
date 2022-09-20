@@ -24,3 +24,5 @@ sequenceDiagram
   Note over Vertigo, SES: Email includes instructions to login and temporary password
   SES-->>Vertigo: Transactional email sent 
 ```
+
+When user exists check whether name and email match. When name and email match update custom attributes with new tokens.
