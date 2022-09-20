@@ -8,6 +8,7 @@ sequenceDiagram
   Github-->>Vertigo: User Info
   Vertigo->>Github: List Emails
   Github-->>Vertigo: Email Addresses
+  Note over Github, Vertigo: Identify FIRST verified email address
   Vertigo->>Cognito: Signup User
   Cognito-->>Vertigo: User Info
   Vertigo->>Cognito: Set Email verified
