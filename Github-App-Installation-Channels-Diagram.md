@@ -10,6 +10,7 @@ sequenceDiagram
   Github-->>Vertigo: Email Addresses
   Note over Github, Vertigo: Identify FIRST verified email address
   Vertigo->>Cognito: Signup User
+  Note over Vertigo, Cognito: Include githubAccessToken and githubRefreshToken as custom attributes
   Cognito-->>Vertigo: User Info
   Vertigo->>Cognito: Set Email verified
   Cognito-->>Vertigo: Email Verified
