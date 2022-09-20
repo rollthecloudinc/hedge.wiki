@@ -1,4 +1,4 @@
-Registration flow
+The below diagram describes the service communication channel during installation of the Github app.
 
 ```mermaid
 sequenceDiagram
