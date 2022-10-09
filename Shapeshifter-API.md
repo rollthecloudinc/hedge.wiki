@@ -141,4 +141,4 @@ This API will be used to store files above 100mb in size.
 
 ## Validation _(future)_
 
-Github repos will be able to include optional json schema file used to validate incoming JSON data.
+Github repos will be able to include optional json schema file used to validate incoming JSON data for entity api. Validation strategy will also be implemented for incoming media and large object files.
