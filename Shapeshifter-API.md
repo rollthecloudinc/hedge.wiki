@@ -24,7 +24,79 @@ Create product SKU for store.
 
 POST https://vertigo.druidcloud.io/rollthecloudinc/commerce-objects-prod/shapeshifter/products
 ```javascript
-{}
+{
+  "barcode": "1234_pink",
+  "compare_at_price": "299.00",
+  "created_at": "2012-08-24T14:01:47-04:00",
+  "fulfillment_service": "manual",
+  "grams": 567,
+  "id": 808950810,
+  "image_id": 434522,
+  "inventory_item_id": 342916,
+  "inventory_management": "shopify",
+  "inventory_policy": "continue",
+  "inventory_quantity": 10,
+  "old_inventory_quantity": 5,
+  "inventory_quantity_adjustment": 5,
+  "option": {
+    "option1": "Pink"
+  },
+  "presentment_prices": {
+    "presentment_prices": [
+      {
+        "price": {
+          "currency_code": "USD",
+          "amount": "199.99"
+        },
+        "compare_at_price": {
+          "currency_code": "USD",
+          "amount": "249.99"
+        }
+      },
+      {
+        "price": {
+          "currency_code": "EUR",
+          "amount": "158.95"
+        },
+        "compare_at_price": {
+          "currency_code": "EUR",
+          "amount": "198.95"
+        }
+      },
+      {
+        "price": {
+          "currency_code": "GBP",
+          "amount": "143.00"
+        },
+        "compare_at_price": {
+          "currency_code": "GBP",
+          "amount": "179.00"
+        }
+      },
+      {
+        "price": {
+          "currency_code": "JPY",
+          "amount": "22400"
+        },
+        "compare_at_price": {
+          "currency_code": "JPY",
+          "amount": "28000"
+        }
+      }
+    ]
+  },
+  "position": 1,
+  "price": "199.00",
+  "product_id": 632910392,
+  "requires_shipping": true,
+  "sku": "IPOD2008PINK",
+  "taxable": true,
+  "tax_code": "DA040000",
+  "title": "Pink",
+  "updated_at": "2012-08-24T14:01:47-04:00",
+  "weight": 100,
+  "weight_unit": "oz"
+}
 ```
 
 ### Media API
