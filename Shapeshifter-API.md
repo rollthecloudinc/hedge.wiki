@@ -18,7 +18,9 @@ This API is used to store JSON Documents.
 | PUT  | https://vertigo.druidcloud.io/{owner}/{repo}/shapeshifter/{path}  | Update JSON Document entity |
 | GET  | https://vertigo.druidcloud.io/{owner}/{repo}/shapeshifter/{path}  | Get JSON Document entity bypassing cache |
 
-Use Case: **Classified Ads**
+Use Case: [https://classifieds-ui.com](https://github.com/rollthecloudinc/classifieds-ui)
+
+>> Free market of goods, products and services on the sustainable web. Secure ecommerce that fast tracks healthy planetary growth and entrepreneurial aspirations.
 
 Create classified ad.
 
@@ -91,7 +93,9 @@ POST https://vertigo.druidcloud.io/rollthecloudinc/classifieds-ui-objects-prod/s
         }
 ```
 
-Use Case: **Zingurus**
+Use Case: [https://zingurus.com](https://github.com/rollthecloudinc/zingurus)
+
+>> Free exchange of media, thoughts, sarcasm and commentary without limits on the sustainable web. Strike lightening begin a storm and rain down free from the shackles of censorship.
 
 Create a zing
 
