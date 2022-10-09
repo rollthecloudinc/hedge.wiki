@@ -6,6 +6,12 @@ The shapeshifter API is used to write non-relational data such as; JSON and imag
 
 This API is used to store JSON Documents.
 
+| Method  | URL | Description |
+| ------------- | ------------- |------|
+| POST  | https://vertigo.druidcloud.io/{owner}/{repo}/shapeshifter/{path}  | Create JSON Document entity |
+| PUT  | https://vertigo.druidcloud.io/{owner}/{repo}/shapeshifter/{path}  | Update JSON Document entity |
+| GET  | https://vertigo.druidcloud.io/{owner}/{repo}/shapeshifter/{path}  | Get JSON Document entity bypassing cache |
+
 ### Media API
 
 This API is used to store files like images below 100mb in size.
