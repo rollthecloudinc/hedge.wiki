@@ -1,1 +1,1 @@
-The shapeshifter API is used to write non-relational data such as; JSON and image files to Github repositories.
+The shapeshifter API is used to write non-relational data such as; JSON and image files to Github repositories. Data is enriched with automatic, organic version control, activity logging, and high availability through Github pages.
