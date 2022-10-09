@@ -6,6 +6,6 @@ The shapeshifter API is used to write non-relational data such as; JSON and imag
 
 This API is used to store JSON Documents.
 
-### Media
+### Media API
 
 This API is used to store files like images below 100mb in size.
