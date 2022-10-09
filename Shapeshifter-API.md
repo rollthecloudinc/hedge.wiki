@@ -150,3 +150,7 @@ Github repos will be able to include optional json file with authorization rules
 ## Notifications & Webhooks _(future)_
 
 Github repos will be able to be wired-up to lifecycle push notifications via web sockets and web hooks.
+
+## Searching _(future)_
+
+JSON documents and media files will be optionally indexes in open search. Open search dashboards will also be available for users to login and manage their own open search tenant.
