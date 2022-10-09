@@ -154,3 +154,7 @@ Github repos will be able to be wired-up to lifecycle push notifications via web
 ## Searching _(future)_
 
 JSON documents and media files will be optionally indexes in open search. Open search dashboards will also be available for users to login and manage their own open search tenant.
+
+## NIST Compliance
+
+Security controls for encoding data using key store, integration with private repositories, etc.
