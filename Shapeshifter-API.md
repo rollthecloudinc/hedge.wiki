@@ -1,0 +1,1 @@
+The shapeshifter API is used to write non-relational data such as; JSON and image files to Github repositories.
