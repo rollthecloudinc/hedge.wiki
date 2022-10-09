@@ -2,7 +2,7 @@ The shapeshifter API is used to write non-relational data such as; JSON and imag
 
 ## Download
 
-Transform Github repos into highly available, performant data storages using the Github App.
+Transform Github repos into low carbon, energy efficient carbon aware highly available, performant data storages using the Github App.
 
 https://github.com/apps/rtc-vertigo
 
