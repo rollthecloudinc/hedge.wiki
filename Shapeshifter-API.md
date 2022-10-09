@@ -98,6 +98,7 @@ Create a zing
 POST https://vertigo.druidcloud.io/rollthecloudinc/zingurus-objects-prod/shapeshifter/zings
 ```javascript
 {
+          "id": "f6165d71-73bc-4b32-a0c0-a7ce268edfaa",
           "target" : {
             "url" : "http://cnn.com/whatever-story-link"
           },
