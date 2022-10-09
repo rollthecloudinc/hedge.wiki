@@ -91,6 +91,31 @@ POST https://vertigo.druidcloud.io/rollthecloudinc/classifieds-ui-objects-prod/s
         }
 ```
 
+Use Case: Zingurus
+
+Create a zing
+
+POST https://vertigo.druidcloud.io/rollthecloudinc/zingurus-objects-prod/shapeshifter/zings
+```javascript
+{
+          "target" : {
+            "url" : "http://cnn.com/whatever-story-link"
+          },
+          "comment" : "Some zinger about the story.",
+          "type" : "URL",
+          "ats" : [
+            {
+              "at" : "cnn"
+            }
+          ],
+          "hashes" : [
+            {
+              "hash" : "cnn"
+            }
+          ]
+        }
+```
+
 ### Media API
 
 This API is used to store files like images below 100mb in size.
