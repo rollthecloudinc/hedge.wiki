@@ -22,7 +22,7 @@ Use Case: E-Commerce Products
 
 Create product SKU for store.
 
-https://vertigo.druidcloud.io/rollthecloudinc/commerce-objects-prod/shapeshifter/products
+POST https://vertigo.druidcloud.io/rollthecloudinc/commerce-objects-prod/shapeshifter/products
 ```javascript
 {}
 ```
