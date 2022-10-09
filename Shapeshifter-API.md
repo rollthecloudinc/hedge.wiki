@@ -18,85 +18,77 @@ This API is used to store JSON Documents.
 | PUT  | https://vertigo.druidcloud.io/{owner}/{repo}/shapeshifter/{path}  | Update JSON Document entity |
 | GET  | https://vertigo.druidcloud.io/{owner}/{repo}/shapeshifter/{path}  | Get JSON Document entity bypassing cache |
 
-Use Case: E-Commerce Products
+Use Case: Classified Ads
 
-Create product SKU for store.
+Create classified ad.
 
-POST https://vertigo.druidcloud.io/rollthecloudinc/commerce-objects-prod/shapeshifter/products
+POST https://vertigo.druidcloud.io/rollthecloudinc/classifieds-ui-objects-prod/shapeshifter/ads/realestate
 ```javascript
 {
-  "barcode": "1234_pink",
-  "compare_at_price": "299.00",
-  "created_at": "2012-08-24T14:01:47-04:00",
-  "fulfillment_service": "manual",
-  "grams": 567,
-  "id": 808950810,
-  "image_id": 434522,
-  "inventory_item_id": 342916,
-  "inventory_management": "shopify",
-  "inventory_policy": "continue",
-  "inventory_quantity": 10,
-  "old_inventory_quantity": 5,
-  "inventory_quantity_adjustment": 5,
-  "option": {
-    "option1": "Pink"
-  },
-  "presentment_prices": {
-    "presentment_prices": [
-      {
-        "price": {
-          "currency_code": "USD",
-          "amount": "199.99"
-        },
-        "compare_at_price": {
-          "currency_code": "USD",
-          "amount": "249.99"
+          "id" : "bc7816b7-bf8d-11ea-add0-5adf5261a303",
+          "images" : [ ],
+          "location" : [
+            -83.0604,
+            42.3474
+          ],
+          "profileId" : "a6060999-b399-4f2a-9f7d-1e75d1a87c28",
+          "status" : 0,
+          "title" : "dwerwer",
+          "typeId" : "5665f5f8-5533-4aa1-96f4-b78e02714de0",
+          "attributes" : [
+            {
+              "attributes" : [ ],
+              "computedValue" : "10000",
+              "displayName" : "Asking Price",
+              "floatValue" : 0,
+              "intValue" : 10000,
+              "name" : "price",
+              "type" : 0,
+              "value" : "100,00.00"
+            },
+            {
+              "attributes" : [ ],
+              "computedValue" : "1",
+              "displayName" : "Beds",
+              "floatValue" : 0,
+              "intValue" : 1,
+              "name" : "beds",
+              "type" : 0,
+              "value" : "1"
+            },
+            {
+              "attributes" : [ ],
+              "computedValue" : "1",
+              "displayName" : "Baths",
+              "floatValue" : 0,
+              "intValue" : 1,
+              "name" : "baths",
+              "type" : 0,
+              "value" : "1"
+            },
+            {
+              "attributes" : [ ],
+              "computedValue" : "1234",
+              "displayName" : "Sqft",
+              "floatValue" : 0,
+              "intValue" : 1234,
+              "name" : "sqft",
+              "type" : 0,
+              "value" : "1234"
+            }
+          ],
+          "cityDisplay" : "Detroit, Michigan (48201)",
+          "description" : "ewqewwr",
+          "featureSets" : [
+            {
+              "humanName" : "My new vocab 3",
+              "id" : "f85f312c-9bdc-11ea-8c16-4a848dc08ce4",
+              "machineName" : "my_new_cvocab 3",
+              "terms" : [ ],
+              "userId" : "e36b42fe-b09c-4514-a519-e178bb52957e"
+            }
+          ]
         }
-      },
-      {
-        "price": {
-          "currency_code": "EUR",
-          "amount": "158.95"
-        },
-        "compare_at_price": {
-          "currency_code": "EUR",
-          "amount": "198.95"
-        }
-      },
-      {
-        "price": {
-          "currency_code": "GBP",
-          "amount": "143.00"
-        },
-        "compare_at_price": {
-          "currency_code": "GBP",
-          "amount": "179.00"
-        }
-      },
-      {
-        "price": {
-          "currency_code": "JPY",
-          "amount": "22400"
-        },
-        "compare_at_price": {
-          "currency_code": "JPY",
-          "amount": "28000"
-        }
-      }
-    ]
-  },
-  "position": 1,
-  "price": "199.00",
-  "product_id": 632910392,
-  "requires_shipping": true,
-  "sku": "IPOD2008PINK",
-  "taxable": true,
-  "tax_code": "DA040000",
-  "title": "Pink",
-  "updated_at": "2012-08-24T14:01:47-04:00",
-  "weight": 100,
-  "weight_unit": "oz"
-}
 ```
 
 ### Media API
