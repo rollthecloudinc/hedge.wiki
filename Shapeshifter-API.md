@@ -18,7 +18,10 @@ This API is used to store JSON Documents.
 | PUT  | https://vertigo.druidcloud.io/{owner}/{repo}/shapeshifter/{path}  | Update JSON Document entity |
 | GET  | https://vertigo.druidcloud.io/{owner}/{repo}/shapeshifter/{path}  | Get JSON Document entity bypassing cache |
 
-Example Request
+Use Case: E-Commerce Products
+
+Create product SKU for store.
+
 https://vertigo.druidcloud.io/rollthecloudinc/commerce-objects-prod/shapeshifter/products
 ```javascript
 {}
