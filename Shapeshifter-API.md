@@ -18,7 +18,7 @@ This API is used to store JSON Documents.
 | PUT  | https://vertigo.druidcloud.io/{owner}/{repo}/shapeshifter/{path}  | Update JSON Document entity |
 | GET  | https://vertigo.druidcloud.io/{owner}/{repo}/shapeshifter/{path}  | Get JSON Document entity bypassing cache |
 
-Use Case: Classified Ads
+Use Case: **Classified Ads**
 
 Create classified ad.
 
@@ -91,7 +91,7 @@ POST https://vertigo.druidcloud.io/rollthecloudinc/classifieds-ui-objects-prod/s
         }
 ```
 
-Use Case: Zingurus
+Use Case: **Zingurus**
 
 Create a zing
 
