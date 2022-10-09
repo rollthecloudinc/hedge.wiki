@@ -146,3 +146,7 @@ Github repos will be able to include optional json schema file used to validate 
 ## Authorization _(future)_
 
 Github repos will be able to include optional json file with authorization rules to restrict operations to specific users or segment of users.
+
+## Notifications & Webhooks _(future)_
+
+Github repos will be able to be wired-up to lifecycle push notifications via web sockets and web hooks.
