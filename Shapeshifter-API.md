@@ -129,3 +129,7 @@ This API is used to store files like images below 100mb in size.
 | ------------- | ------------- |------|
 | POST  | https://vertigo.druidcloud.io/{owner}/{repo}/media/shapshifter/{path}  | Upload file |
 | GET  | https://vertigo.druidcloud.io/{owner}/{repo}/media/shapshifter/{path}  | Serve file bypassing cache |
+
+### Large Object API
+
+This API will be used to store files above 100mb in size.
