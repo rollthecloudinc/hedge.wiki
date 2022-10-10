@@ -12,12 +12,15 @@ https://github.com/apps/rtc-vertigo _(preview – NON-FUNCTIONAL)_
 
 ## Features
 
-### Version Control and Inline Diffs
+### Version Control
 
 See exactly who, when, and what data changed.
 
 <img width="1440" alt="Screen Shot 2022-10-09 at 8 49 57 PM" src="https://user-images.githubusercontent.com/73197190/194787302-b1439c0b-d354-4077-919e-c11cd90a75e6.png">
 
+Data becomes living breaching entity with full retention capabilities. No more loosing changes or needing to build your own change control system. Its all right here in Github already.
+
+<img width="1440" alt="Screen Shot 2022-10-09 at 8 54 36 PM" src="https://user-images.githubusercontent.com/73197190/194787531-83447605-de5e-4294-a57a-674e92b73f58.png">
 
 ## API Catalog
 
