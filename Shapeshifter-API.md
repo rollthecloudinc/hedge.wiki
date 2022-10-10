@@ -50,6 +50,8 @@ Use Case: [https://classifieds-ui.com](https://github.com/rollthecloudinc/classi
 
 Create classified ad.
 
+Result: https://github.com/rollthecloudinc/classifieds-ui-objects-prod/tree/master/ads/realestate
+
 POST https://vertigo.druidcloud.io/rollthecloudinc/classifieds-ui-objects-prod/shapeshifter/ads/realestate/bc7816b7-bf8d-11ea-add0-5adf5261a303
 ```javascript
 {
