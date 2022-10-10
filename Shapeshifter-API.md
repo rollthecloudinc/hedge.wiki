@@ -2,8 +2,6 @@
 
 The shapeshifter API is used to write non-relational data such as; JSON and image files to Github repositories. Data is enriched with automatic, organic version control, activity logging, and low latency access highly available distributed via Github pages websites. Data and files can be optionally indexed inside OpenSearch for advanced searching capabilities.
 
-Best of all completely free but donations are [welcomed](https://www.paypal.com/fundraiser/charity/4587641).
-
 _shapeshifter is part of the rtc vertigo low carbon dev toolkit_
 
 ## Download
@@ -190,3 +188,5 @@ Security controls for encoding data using key store, integration with private re
 ## Anonymous Commits
 
 Users will be able to open up specific paths in repo to unauthenticated users for storing things like submitted contact forms or anonymous surveys.
+
+Best of all completely free but donations are [welcomed](https://www.paypal.com/fundraiser/charity/4587641).
