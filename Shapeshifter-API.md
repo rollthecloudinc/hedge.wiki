@@ -28,7 +28,7 @@ Use Case: [https://classifieds-ui.com](https://github.com/rollthecloudinc/classi
 
 Create classified ad.
 
-POST https://vertigo.druidcloud.io/rollthecloudinc/classifieds-ui-objects-prod/shapeshifter/ads/realestate
+POST https://vertigo.druidcloud.io/rollthecloudinc/classifieds-ui-objects-prod/shapeshifter/ads/realestate/bc7816b7-bf8d-11ea-add0-5adf5261a303.json
 ```javascript
 {
           "id" : "bc7816b7-bf8d-11ea-add0-5adf5261a303",
@@ -103,7 +103,7 @@ Use Case: [https://zingurus.com](https://github.com/rollthecloudinc/zingurus)
 
 Create a zing
 
-POST https://vertigo.druidcloud.io/rollthecloudinc/zingurus-objects-prod/shapeshifter/zings
+POST https://vertigo.druidcloud.io/rollthecloudinc/zingurus-objects-prod/shapeshifter/zings/f6165d71-73bc-4b32-a0c0-a7ce268edfaa.json
 ```javascript
 {
           "id": "f6165d71-73bc-4b32-a0c0-a7ce268edfaa",
