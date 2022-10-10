@@ -24,6 +24,12 @@ Data becomes living breathing entity with full retention capabilities. No more l
 
 <img width="1440" alt="Screen Shot 2022-10-09 at 8 54 36 PM" src="https://user-images.githubusercontent.com/73197190/194787531-83447605-de5e-4294-a57a-674e92b73f58.png">
 
+### Awareness and Activity Log
+
+Data changes become organically part of activity within Github just like code changes.
+
+<img width="1440" alt="Screen Shot 2022-10-09 at 9 40 24 PM" src="https://user-images.githubusercontent.com/73197190/194789426-8ae6e757-bde1-4268-ae23-4b1b3b764050.png">
+
 ## API Catalog
 
 ### Entity API
