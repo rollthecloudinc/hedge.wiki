@@ -30,6 +30,10 @@ Data changes become organically part of activity within Github just like code ch
 
 <img width="1440" alt="Screen Shot 2022-10-09 at 9 40 24 PM" src="https://user-images.githubusercontent.com/73197190/194789426-8ae6e757-bde1-4268-ae23-4b1b3b764050.png">
 
+### Reduce App Api Request
+
+Repositories that host user uploaded content can be included directly within builds. This provides the opportunity to eliminate trips to servers when data is needed. Data that is JSON can also be compiled directly into the JavaScript builds. Compiling data directly into builds can significantly reduce requests. This is the way all panel page entities are currently stored inside Druid. Druid works along side vertigo to deliver rapid development capabilities on top of platform architected from the very beginning with sustainability at center. Making it easy to produce low energy websites that run efficiently on infrastructure using renewable resources inside the cloud.
+
 ## API Catalog
 
 ### Entity API
