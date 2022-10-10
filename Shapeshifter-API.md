@@ -127,6 +127,8 @@ Use Case: [https://zingurus.com](https://github.com/rollthecloudinc/zingurus)
 
 Create a zing
 
+Result: https://github.com/rollthecloudinc/zingurus-objects-prod/tree/master/zings
+
 POST https://vertigo.druidcloud.io/rollthecloudinc/zingurus-objects-prod/shapeshifter/zings/f6165d71-73bc-4b32-a0c0-a7ce268edfaa
 ```javascript
 {
