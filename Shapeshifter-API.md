@@ -14,7 +14,7 @@ https://github.com/apps/rtc-vertigo _(preview – NON-FUNCTIONAL)_
 
 ### Version Control and Inline Diffs
 
-Observability into what, who, where, when, and why data changed.
+See exactly who, when, and what data changed.
 
 <img width="1440" alt="Screen Shot 2022-10-09 at 8 49 57 PM" src="https://user-images.githubusercontent.com/73197190/194787302-b1439c0b-d354-4077-919e-c11cd90a75e6.png">
 
