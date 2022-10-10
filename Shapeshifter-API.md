@@ -182,3 +182,7 @@ JSON documents and media files will be optionally indexes in open search. Open s
 ## NIST Compliance
 
 Security controls for encoding data using key store, integration with private repositories, etc.
+
+## Anonymous Commits
+
+Users will be able to open up specific paths in repo to unauthenticated users for storing things like submitted contact forms or anonymous surveys.
