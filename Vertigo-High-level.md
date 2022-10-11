@@ -1,1 +1,1 @@
-Retain full control of data with all benefits of Github and version control.
+Retain full control of data with all benefits of Github.
