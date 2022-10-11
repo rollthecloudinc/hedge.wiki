@@ -1,1 +1,1 @@
-Retain full control of data with all benefits of Github. Turn source code repositories into data repositories.
+Retain full control of data with all benefits of Github.
