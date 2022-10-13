@@ -1,4 +1,4 @@
-Once installed JSON can be saved to Github repositories using a REST API.
+Once installed JSON can be saved to Github repositories using our REST API.
 
 Saved JSON becomes automatically version controlled.
 
