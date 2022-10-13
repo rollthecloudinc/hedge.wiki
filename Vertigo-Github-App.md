@@ -1,6 +1,6 @@
 The cost and hassle free way to roll with JSON on the cloud.
 
-Once installed JSON can be saved to Github repositories using our REST API.
+Once installed JSON can be saved to Github repositories using our simple, intuitive REST API.
 
 Saved JSON becomes automatically version controlled.
 
