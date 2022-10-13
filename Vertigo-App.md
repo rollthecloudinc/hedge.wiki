@@ -2,7 +2,9 @@ Once installed JSON can be saved to Github repositories using a REST API.
 
 Saved JSON becomes automatically version controlled.
 
-Never be left in the dark about your data and always know:
+Never be left in the dark about your JSON and always know:
 * Who made change
 * What changed
 * When change was made
+
+Combine your repositories with Github Pages to make JSON highly available across the globe.
