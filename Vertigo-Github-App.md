@@ -20,7 +20,7 @@ Combine your repositories with Github Pages to make JSON highly available across
 
 ### classifieds-ui.com
 
-> Classifieds ui is a flexible, brand new free market of goods, products and services on the web. Secure ecommerce that fast tracks healthy planetary growth and entrepreneurial aspirations.
+> Classifieds ui is a flexible, reimagined free market of goods, products and services on the web. Secure ecommerce that fast tracks healthy planetary growth and entrepreneurial aspirations.
 
 
 ### zingurus.com
