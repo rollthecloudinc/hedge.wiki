@@ -17,3 +17,7 @@ The perfect pair with modern web apps that run completely in the browser. Send J
 Combine your repositories with Github Pages to make JSON highly available across the globe – JSON is your website.
 
 ## Use Cases
+
+### classifieds-ui.com
+
+### zingurus.com
