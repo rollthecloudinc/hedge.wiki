@@ -10,6 +10,6 @@ Never be left in the dark about your JSON and always know:
 * When change was made
 * Audit log and complete change history
 
-The perfect pair with modern web apps that run completely in the browser. Send JSON directly to our REST API to have it saved to any repository that you have write permissions. 
+The perfect pair with modern web apps that run completely in the browser. Send JSON directly to our REST API to have it saved to any of your Github repositories.
 
 Combine your repositories with Github Pages to make JSON highly available across the globe.
