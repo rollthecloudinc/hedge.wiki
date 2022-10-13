@@ -8,5 +8,6 @@ Never be left in the dark about your JSON and always know:
 * Who made change
 * What changed
 * When change was made
+* Change history
 
 Combine your repositories with Github Pages to make JSON highly available across the globe.
