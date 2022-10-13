@@ -1,6 +1,6 @@
-## Summary
+> The cost and hassle free way to roll with JSON on the cloud.
 
-The cost and hassle free way to roll with JSON on the cloud.
+## Summary
 
 Once installed JSON can be saved to Github repositories using our simple, intuitive REST API.
 
