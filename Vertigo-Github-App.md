@@ -20,4 +20,8 @@ Combine your repositories with Github Pages to make JSON highly available across
 
 ### classifieds-ui.com
 
+
+
 ### zingurus.com
+
+> Zingurus is a fun, new, hip free exchange of media, thoughts, sarcasm and commentary without limits on the modern web. Strike lightening begin a storm and rain down free from the shackles of censorship.
