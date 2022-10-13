@@ -8,3 +8,5 @@ Never be left in the dark about your JSON and always know:
 * When change was made
 
 Combine your repositories with Github Pages to make JSON highly available across the globe.
+
+Begin storing JSON on Github today!
