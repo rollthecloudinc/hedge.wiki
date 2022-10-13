@@ -1,3 +1,5 @@
+The cost and hassle free easy way to do JSON on the cloud.
+
 Once installed JSON can be saved to Github repositories using our REST API.
 
 Saved JSON becomes automatically version controlled.
@@ -8,5 +10,3 @@ Never be left in the dark about your JSON and always know:
 * When change was made
 
 Combine your repositories with Github Pages to make JSON highly available across the globe.
-
-Begin storing JSON on Github today!
