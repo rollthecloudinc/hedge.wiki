@@ -33,3 +33,5 @@ end
 ```
 
 ## Favored Determination Strategy
+
+Document strategy to make best determination for redirect of requests to data centers running on the best combination of renewables and/or low carbon intensity.
