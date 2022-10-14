@@ -2,7 +2,7 @@ This document will describe the architectural strategy for introducing carbon aw
 
 ## Renewable Redirect (RR)
 
-Redirect edge requests to data centers favoring renewable energy and/or lower carbon intensity. World wide future carbon intensity estimations from the Carbon Aware API will be aggregated periodically by renewable reservoir lambda to shared object store.
+Redirect edge requests to data centers favoring renewable energy and/or lower carbon intensity. World wide future carbon intensity estimations from the Carbon Aware API will be aggregated periodically by renewable reservoir lambda to shared object store. The reservoir data will also be available to browsers directly through cloudfront. Modern JavaScript applications can access this data and determine for themselves the best data center bypassing the edge redirect.
 
 ```mermaid
 flowchart LR
