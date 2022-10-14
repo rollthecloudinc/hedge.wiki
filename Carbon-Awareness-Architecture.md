@@ -16,4 +16,7 @@ end;
 subgraph us-east-2;
 renewable_redirect-->api
 end;
+subgraph eu-east-2;
+renewable_redirect-->api
+end;
 ```
