@@ -8,7 +8,7 @@ end;
 subgraph Edge;
 browser-->carbon_optimized_rewrite
 end;
-subgraph Data Center;
-carbon_optimized_rewrite-->datacenter
+subgraph us-east-2;
+carbon_optimized_rewrite-->api
 end;
 ```
