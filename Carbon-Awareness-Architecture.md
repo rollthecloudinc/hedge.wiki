@@ -16,6 +16,7 @@ renewable_redirect-->objectstore
 end
 subgraph us-east-2
 renewable_redirect-->api1
+renewable_reservoir-->objectstore
 end
 subgraph us-west-1
 renewable_redirect-->api2
