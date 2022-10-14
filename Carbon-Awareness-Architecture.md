@@ -1,6 +1,6 @@
 This document will describe the architectural strategy for introducing carbon awareness into Vertigo.
 
-Carbon Load Balancing using Lambda@Edge
+Carbon Intensity Balancing using Lambda@Edge
 
 ```mermaid
 flowchart LR
