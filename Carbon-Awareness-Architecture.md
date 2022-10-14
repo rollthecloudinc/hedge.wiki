@@ -2,7 +2,7 @@ This document will describe the architectural strategy for introducing carbon aw
 
 ## Renewable Redirect (RR)
 
-Redirect edge requests to data centers favoring renewable energy and/or lower carbon intensity. The object store is where world wide cabron intensity data will be written periodically by separate lambda.
+Redirect edge requests to data centers favoring renewable energy and/or lower carbon intensity. The object store is where world wide future carbon intensity estimations from the Carbon Aware API will be aggregated periodically by separate lambda.
 
 ```mermaid
 flowchart LR
