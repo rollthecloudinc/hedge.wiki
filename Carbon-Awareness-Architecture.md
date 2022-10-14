@@ -14,9 +14,9 @@ browser-->renewable_redirect
 renewable_redirect-->objectstore
 end;
 subgraph us-east-2;
-renewable_redirect-->api
+renewable_redirect-->api1
 end;
 subgraph eu-east-2;
-renewable_redirect-->api
+renewable_redirect-->api2
 end;
 ```
