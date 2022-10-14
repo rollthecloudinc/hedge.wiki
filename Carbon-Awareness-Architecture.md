@@ -34,4 +34,4 @@ end
 
 ## Renewable Report
 
-The renewable report is written periodically contains limited data to make a favored lowest carbon intensity location determination by applications ie. lambdas, clients, etc.
+The renewable report is written periodically contains limited data to make a favored lowest carbon intensity location determination quickly by applications ie. lambdas, clients, etc.
