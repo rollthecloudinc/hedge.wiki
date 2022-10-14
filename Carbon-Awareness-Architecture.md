@@ -1,5 +1,8 @@
 This document will describe the architectural strategy for introducing carbon awareness into Vertigo.
 
+renewtheweb.com
+* companion site discussing approach?
+
 Keywords:
 * clean forward
 * carbon shift
