@@ -6,23 +6,25 @@ Redirect edge requests to data centers favoring renewable energy and/or lower ca
 
 ```mermaid
 flowchart LR
-subgraph client;
+subgraph client
 browser
-end;
-subgraph edge location;
+end
+subgraph AWS
+subgraph edge location
 browser-->renewable_redirect
 renewable_redirect-->objectstore
-end;
-subgraph us-east-2;
+end
+subgraph us-east-2
 renewable_redirect-->api1
-end;
-subgraph us-west-1;
+end
+subgraph us-west-1
 renewable_redirect-->api2
-end;
-subgraph eu-west-2;
+end
+subgraph eu-west-2
 renewable_redirect-->api3
-end;
-subgraph eu-west-1;
+end
+subgraph eu-west-1
 renewable_redirect-->api4
-end;
+end
+end
 ```
