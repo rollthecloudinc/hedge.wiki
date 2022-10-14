@@ -13,7 +13,7 @@ Keywords:
 * renewable_route
 * renewable_forward
 
-Carbon Intensity Balancing using Lambda@Edge
+Redirect edge requests to data centers favoring renewable energy.
 
 ```mermaid
 flowchart LR
