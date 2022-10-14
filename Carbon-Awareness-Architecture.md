@@ -2,7 +2,7 @@ This document will describe the architectural strategy for introducing carbon aw
 
 ```mermaid
 flowchart LR
-subgraph Client;
+subgraph client;
 browser
 end;
 subgraph edge;
