@@ -3,6 +3,7 @@ This document will describe the architectural strategy for introducing carbon aw
 Keywords:
 * clean forward
 * carbon shift
+* pure
 
 Carbon Intensity Balancing using Lambda@Edge
 
