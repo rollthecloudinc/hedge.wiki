@@ -13,6 +13,8 @@ subgraph AWS
 subgraph edge location
 browser-->renewable_redirect
 renewable_redirect-->objectstore
+cloudfront-->objectstore
+browser-->cloudfront
 end
 subgraph us-east-2
 renewable_redirect-->api1
