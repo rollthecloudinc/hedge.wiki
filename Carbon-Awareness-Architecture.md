@@ -9,6 +9,9 @@ Keywords:
 * pure
 * responsible forward
 * ethical_forward
+* renewable_rewrite
+* renewable_route
+* renewable_forward
 
 Carbon Intensity Balancing using Lambda@Edge
 
