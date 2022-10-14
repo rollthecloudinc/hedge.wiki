@@ -21,10 +21,10 @@ subgraph client;
 browser
 end;
 subgraph edge location;
-browser-->renewable_reroute
-renewable_reroute-->objectstore
+browser-->renewable_redirect
+renewable_redirect-->objectstore
 end;
 subgraph us-east-2;
-renewable_reroute-->api
+renewable_redirect-->api
 end;
 ```
