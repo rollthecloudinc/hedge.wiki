@@ -4,6 +4,8 @@ Keywords:
 * clean forward
 * carbon shift
 * pure
+* responsible forward
+* ethical_forward
 
 Carbon Intensity Balancing using Lambda@Edge
 
