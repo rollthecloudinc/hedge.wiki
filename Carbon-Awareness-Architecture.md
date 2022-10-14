@@ -31,3 +31,5 @@ renewable_redirect-->api4
 end
 end
 ```
+
+## Favored Determination Strategy
