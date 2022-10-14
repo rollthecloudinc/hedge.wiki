@@ -1,4 +1,4 @@
-This document will describe the architectural strategy for introducing carbon awareness into Vertigo.
+This document will describe the architectural strategy for introducing carbon awareness into Vertigo. 
 
 ## Renewable Redirect (RR)
 
