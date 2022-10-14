@@ -1,0 +1,1 @@
+This document will describe the architectural strategy for introducing carbon awareness into Vertigo.
