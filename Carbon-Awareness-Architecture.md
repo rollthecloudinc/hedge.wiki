@@ -21,7 +21,7 @@ subgraph client;
 browser
 end;
 subgraph edge location;
-browser-->carbon_optimized_rewrite
+browser-->renewable_reroute
 renewable_reroute-->objectstore
 end;
 subgraph us-east-2;
