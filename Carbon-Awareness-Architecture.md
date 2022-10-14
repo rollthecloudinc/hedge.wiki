@@ -32,6 +32,6 @@ end
 end
 ```
 
-## Favored Determination Strategy
+## Renewable Report
 
-Document strategy to make best determination for redirect of requests to data centers running on the best combination of renewables and/or low carbon intensity.
+The renewable report is written periodically and contains only the absolute essential data to make a favored lowest carbon intensity location determination.
