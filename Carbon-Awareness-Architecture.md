@@ -20,9 +20,9 @@ subgraph us-west-1;
 renewable_redirect-->api1
 end;
 subgraph eu-west-2;
-renewable_redirect-->api2
+renewable_redirect-->api3
 end;
 subgraph eu-west-1;
-renewable_redirect-->api2
+renewable_redirect-->api4
 end;
 ```
