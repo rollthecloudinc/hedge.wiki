@@ -25,6 +25,6 @@ browser-->carbon_optimized_rewrite
 renewable_reroute-->objectstore
 end;
 subgraph us-east-2;
-carbon_optimized_rewrite-->api
+renewable_reroute-->api
 end;
 ```
