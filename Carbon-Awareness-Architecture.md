@@ -9,6 +9,7 @@ browser
 end;
 subgraph edge location;
 browser-->carbon_optimized_rewrite
+carbon_optimized_rewrite-->objectstore
 end;
 subgraph us-east-2;
 carbon_optimized_rewrite-->api
