@@ -5,7 +5,7 @@ flowchart LR
 subgraph client;
 browser
 end;
-subgraph edge;
+subgraph edge location;
 browser-->carbon_optimized_rewrite
 end;
 subgraph us-east-2;
