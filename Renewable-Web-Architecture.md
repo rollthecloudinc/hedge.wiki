@@ -1,4 +1,4 @@
-This document will describe the architectural strategy for introducing carbon awareness into Vertigo. 
+The renewable web lifts and shifts cloud resources to data centers using renewable energy with low carbon intensity.
 
 ## Renewable Redirect
 
