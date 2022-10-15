@@ -1,4 +1,4 @@
-Hedge curls up rolling around the cloud bouncing cloud resources between climate friendly data centers.
+Hedge curls up rolling around the cloud bouncing rest requests between climate friendly data centers.
 
 ## Renewable Redirect
 
