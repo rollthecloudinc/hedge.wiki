@@ -1,4 +1,4 @@
-The renewable web lifts and shifts cloud resources to data centers using renewable energy with low carbon intensity.
+Hedge curls up rolling around the cloud bouncing cloud resources between climate friendly data centers.
 
 ## Renewable Redirect
 
