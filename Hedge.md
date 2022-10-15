@@ -1,4 +1,4 @@
-Hedge lives on edge bouncing api requests to climate friendly data centers.
+Hedge lives on edge bouncing api requests to climate friendly data centers around the world.
 
 ## Renewable Redirect
 
