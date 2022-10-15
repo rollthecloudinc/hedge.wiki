@@ -1,4 +1,4 @@
-Hedge lives on cutting edge bouncing restful requests to climate friendly data centers around the world. Shortening the webs carbon footprint reducing impact of technology on the environment.
+Hedge lives on cutting edge bouncing restful requests to climate friendly data centers around the world. Cutting down the webs carbon footprint reducing impact of technology on the environment.
 
 ## Renewable Redirect
 
