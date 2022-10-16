@@ -1,6 +1,6 @@
 ![hedge_identity_mini](https://user-images.githubusercontent.com/73197190/196012579-abb87256-f927-444f-ab1a-50467bbd3e3d.png)
 
-Hedge lives on cutting edge bouncing restful requests to climate friendly data centers around the world. Cutting down the webs carbon footprint reducing impact of technology on the environment.
+Hedge lives on cutting edge bouncing restful requests to climate friendly data centers around the world trimming down api carbon emissions.
 
 ## Renewable Redirect
 
