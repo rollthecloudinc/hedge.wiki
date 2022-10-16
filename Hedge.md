@@ -2,6 +2,11 @@
 
 Hedge lives on cutting edge bouncing restful requests to climate friendly data centers around the world trimming down api carbon emissions.
 
+## Issues
+
+* https://github.com/rollthecloudinc/vertigo/issues/46
+* https://github.com/rollthecloudinc/vertigo/issues/47
+
 ## Renewable Redirect
 
 Redirect edge requests to data centers favoring renewable energy and/or lower carbon intensity. World wide future carbon intensity estimations from the Carbon Aware API will be aggregated periodically by renewable report lambda to shared object store. The renewable report will also be available to browsers directly through cloudfront. Modern JavaScript applications can access this data and determine for themselves the best data center bypassing the edge redirect.
