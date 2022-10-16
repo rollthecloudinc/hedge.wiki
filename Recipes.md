@@ -30,16 +30,16 @@ Create email template in ses
 
 https://docs.aws.amazon.com/ses/latest/dg/send-personalized-email-api.html
 
-# Local Serverless testing
+```bash
+aws ses create-template --cli-input-json file://email_templates/mytemplate.json --region us-east-1
+```
 
-```
-serverless invoke local --function functionName
-```
+# Local Serverless testing
 
 https://www.serverless.com/framework/docs/providers/aws/cli-reference/invoke-local
 
-```bash
-aws ses create-template --cli-input-json file://email_templates/mytemplate.json --region us-east-1
+```
+serverless invoke local --function functionName
 ```
 
 ## Resources
