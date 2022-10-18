@@ -6,7 +6,7 @@ Distribute RESTful traffic to climate friendly data centers.
 
 ## Shapeshifter
 
-Save JSON and Media files on Github Repositories using this REST API.
+Save JSON and Media files on Github Repositories.
 
 ## Druid
 
