@@ -2,7 +2,7 @@ War chest to battle climate change on the web.
 
 ## Hedge
 
-Distribute web traffic to data centers using renewable resources.
+Distribute web traffic across data centers using renewable energy.
 
 ## Shapeshifter
 
