@@ -1,4 +1,4 @@
-Arsenal of tools to combat climate change on the web.
+War chest to battle climate change on the web.
 
 ## Hedge
 
