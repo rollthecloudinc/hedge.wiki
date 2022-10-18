@@ -10,7 +10,7 @@ Save JSON and Media files on Github Repositories.
 
 ## Druid
 
-Build low energy web experiences that run on sustainable infrastructure.
+Develop low energy web experiences that run on sustainable infrastructure.
 
 ## Spearhead
 
