@@ -1,5 +1,7 @@
-Vertigo empowers developers to build climate friendly web experiences. 
+Vertigo is an arsenal of weapons to combat climate change on the web.
 
-# Hedge
+# Armory
 
-# Shapeshifter
+## Hedge
+
+## Shapeshifter
