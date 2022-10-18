@@ -1,6 +1,4 @@
-Arsenal of weapons to combat climate change on the web.
-
-# Armory
+Arsenal of tools to combat climate change on the web.
 
 ## Hedge
 
