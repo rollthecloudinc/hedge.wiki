@@ -10,7 +10,7 @@ Deliver JSON and Media files too Github repositories.
 
 ## Druid
 
-Develop low energy web experiences that run on sustainable infrastructure.
+Develop low energy web experiences running on sustainable infrastructure.
 
 ## Spearhead
 
