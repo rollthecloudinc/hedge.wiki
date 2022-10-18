@@ -10,7 +10,7 @@ Save JSON and Media files on Github Repositories.
 
 ## Druid
 
-Rapid creation and distribution platform for client friendly web experiences.
+Build low energy web experiences that run on sustainable infrastructure.
 
 ## Spearhead
 
