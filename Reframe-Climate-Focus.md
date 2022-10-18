@@ -10,10 +10,10 @@ Distribute RESTful traffic to climate friendly data centers.
 
 Save JSON and Media files on Github Repositories using this REST API.
 
-## Spearhead
-
-The starter kit for building climate friendly browser based web experiences.
-
 ## Druid
 
-Climate friendly front-end libraries supporting Spearhead.
+Rapid creation and distribution platform for client friendly web experiences.
+
+## Spearhead
+
+Developer starter kit for Druid.
