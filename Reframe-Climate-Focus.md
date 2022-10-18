@@ -4,7 +4,7 @@ Arsenal of weapons to combat climate change on the web.
 
 ## Hedge
 
-# Distribute RESTful traffic to climate friendly data centers.
+Distribute RESTful traffic to climate friendly data centers.
 
 ## Shapeshifter
 
