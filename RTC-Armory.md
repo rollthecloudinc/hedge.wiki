@@ -10,4 +10,4 @@ Deliver JSON and Media files too Github repositories.
 
 ## Druid
 
-Develop low and environmental impact energy web experiences.
+Develop low energy and environmental impact web experiences.
