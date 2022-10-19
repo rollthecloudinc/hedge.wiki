@@ -35,7 +35,7 @@ Post new message on the public forum.
 
 > Add Request Snippet and Screen Capture from Insomnia
 
-### demo.druidcloud.io
+### demo.climatewarrior.cloud
 
 > State of the art cloud environment for building sustainable, low energy web experiences. Architected from the ground up to be the most optimized platform for rapid green website building and distribution to online audiences across the globe.
 
