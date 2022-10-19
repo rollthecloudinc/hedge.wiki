@@ -1,7 +1,5 @@
 > The cost and hassle free way to roll with JSON on the cloud using climate friendly tech stack
 
-<img width="146" alt="Screen Shot 2022-06-13 at 1 43 16 AM" src="https://user-images.githubusercontent.com/73197190/173287441-8ce440b1-2833-4950-8a75-c75f28304c3c.png">
-
 ## Summary
 
 Once the Climate Warrior Github App is installed JSON can be saved to Github repositories using our simple, intuitive carbon aware REST API that bounces between data centers with lowest carbon intensity.
