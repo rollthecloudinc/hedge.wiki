@@ -1,4 +1,4 @@
-Available Store End-Points
+Store APIs are being replicated across world wide regional data centers.
 
 | Location  | Domain |
 | ------------- | ------------- |
