@@ -2,7 +2,7 @@ Store APIs are being replicated across world wide regional data centers.
 
 | Location  | Domain |
 | ------------- | ------------- |
-| N. Virginia  | https://us-east-1.climatwarrior.store  |
-| N. California  | https://us-west-1.climatwarrior.store |
-| Ireland  | https://eu-west-1.climatwarrior.store |
-| London  | https://eu-west-2.climatwarrior.store |
+| N. Virginia  | https://us-east-1.emissionless.services  |
+| N. California  | https://us-east-1.emissionless.services |
+| Ireland  | https://us-east-1.emissionless.services |
+| London  | https://us-east-1.emissionless.services |
