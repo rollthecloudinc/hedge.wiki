@@ -1,3 +1,5 @@
+Below you will find real world use cases demonstrating using the Shapeshifter API for future projects.
+
 ## A.) classifieds-ui.com
 
 > Classifieds ui is a flexible, reimagined free market of goods, products and services on the sustainable web. Secure ecommerce that fast tracks healthy planetary growth and entrepreneurial aspirations.
