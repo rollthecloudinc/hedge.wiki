@@ -23,3 +23,12 @@ type RenewableRecord struct {
 	Resource       string  `json:"resource"`
 }
 ```
+
+| Field  | Description | Unit |
+| ------------- | ------------- |--------|
+| Id  | Unique GUID  ||
+| RequestId  | Unique request ID  ||
+| Region  | HEDGE region  | |
+| AwsRegion | AWS Region | |
+| Duration | How long the lambda ran | ms |
+| BilledDuration | The amount of time billed for lambda execution | ms |
