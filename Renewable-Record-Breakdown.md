@@ -37,3 +37,4 @@ type RenewableRecord struct {
 | InitDuration | Amount of time lambda to initially start-up | ms |
 | Intensity | Energy grid intensity inside executed region | g/kWh
 | Electricity | The amount of electricity used to execute lambda | kWh |
+| Carbon | The amount of carbon emitted by function execution with respect to duration, intensity, memory | @todo |
