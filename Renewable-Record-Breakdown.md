@@ -1,4 +1,4 @@
-This document will discuss the purpose of each field inside the renewable record. The renewable record is generated added to Open Search every lambda execution. Additionally, a record for each region is created to provide comparison between regions on future charts.
+This document will discuss the purpose of each field inside the renewable record. The renewable record is generated added to Open Search every lambda execution. Additionally, a record for each region is created to provide comparison between regions on future charts. Given this data we can determine how much impact bouncing API requests between regions with lowest grid intensity actually has on reducing carbon emissions. We can compare the emissions of a service sitting in one region to that of a service/lambda that has been bounced between several regions.
 
 | Field  | Description | Unit |
 | ------------- | ------------- |--------|
