@@ -1,0 +1,23 @@
+```go
+type RenewableRecord struct {
+	Id             string  `json:"id"`
+	RequestId      string  `json:"request_id"`
+	AwsRegion      string  `json:"aws_region"`
+	Region         string  `json:"region"`
+	Duration       uint16  `json:"duration"`
+	BilledDuration uint16  `json:"billed_duration"`
+	MemorySize     uint16  `json:"memory_size"`
+	MaxMemoryUsed  uint16  `json:"max_memory_used"`
+	InitDuration   uint16  `json:"init_duration"`
+	Intensity      uint16  `json:"intensity"`
+	Electricity    float64 `json:"electricity"`
+	Carbon         float64 `json:"carbon"`
+	Function       string  `json:"function"`
+	Path           string  `json:"path"`
+	Called         bool    `json:"called"`
+	Organization   string  `json:"organization"`
+	Repository     string  `json:"repository"`
+	Service        string  `json:"service"`
+	Resource       string  `json:"resource"`
+}
+```
