@@ -1,4 +1,4 @@
-This document will discuss the purpose of each field inside the renewable record. The renewable record is generated added to Open Search on ever lambda execution. Additionally, a record for each region is created to provide comparison between regions on future charts.
+This document will discuss the purpose of each field inside the renewable record. The renewable record is generated added to Open Search every lambda execution. Additionally, a record for each region is created to provide comparison between regions on future charts.
 
 | Field  | Description | Unit |
 | ------------- | ------------- |--------|
