@@ -1,3 +1,5 @@
+This document will discuss the purpose of each field inside the renewable record.
+
 ```go
 type RenewableRecord struct {
 	Id             string  `json:"id"`
