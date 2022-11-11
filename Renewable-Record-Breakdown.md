@@ -1,5 +1,27 @@
 This document will discuss the purpose of each field inside the renewable record.
 
+| Field  | Description | Unit |
+| ------------- | ------------- |--------|
+| Id  | Unique GUID  ||
+| RequestId  | Unique request ID  ||
+| Region  | HEDGE region  | |
+| AwsRegion | AWS Region | |
+| Duration | How long the lambda ran | ms |
+| BilledDuration | The amount of time billed for lambda execution | ms |
+| MemorySize | Amount of memory allocated for function. | mb |
+| MaxMemoryUsed | Maximum of memory the function execution actually used | mb |
+| InitDuration | Amount of time lambda to initially start-up | ms |
+| Intensity | Energy grid intensity inside executed region | g/kWh
+| Electricity | The amount of electricity used to execute lambda | kWh |
+| Carbon | The amount of carbon emitted by function execution with respect to duration, intensity, memory | @todo |
+| Function | The function name that was executed | |
+| Path | When executed as part of api request the url path ||
+| Called | Whether this is the called record or a placeholder for cross region carbon production comparing||
+| Organization | The organization that executed the function ||
+| Repository | The repository that was used during function execution. ||
+| Service | The HEDGE service name ||
+| Resource | When executed through api gateway the resource path || 
+
 ```go
 type RenewableRecord struct {
 	Id             string  `json:"id"`
@@ -23,26 +45,3 @@ type RenewableRecord struct {
 	Resource       string  `json:"resource"`
 }
 ```
-
-| Field  | Description | Unit |
-| ------------- | ------------- |--------|
-| Id  | Unique GUID  ||
-| RequestId  | Unique request ID  ||
-| Region  | HEDGE region  | |
-| AwsRegion | AWS Region | |
-| Duration | How long the lambda ran | ms |
-| BilledDuration | The amount of time billed for lambda execution | ms |
-| MemorySize | Amount of memory allocated for function. | mb |
-| MaxMemoryUsed | Maximum of memory the function execution actually used | mb |
-| InitDuration | Amount of time lambda to initially start-up | ms |
-| Intensity | Energy grid intensity inside executed region | g/kWh
-| Electricity | The amount of electricity used to execute lambda | kWh |
-| Carbon | The amount of carbon emitted by function execution with respect to duration, intensity, memory | @todo |
-| Function | The function name that was executed | |
-| Path | When executed as part of api request the url path ||
-| Called | Whether this is the called record or a placeholder for cross region carbon production comparing||
-| Organization | The organization that executed the function ||
-| Repository | The repository that was used during function execution. ||
-| Service | The HEDGE service name ||
-| Resource | When executed through api gateway the resource path || 
-
