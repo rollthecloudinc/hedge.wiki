@@ -32,3 +32,8 @@ type RenewableRecord struct {
 | AwsRegion | AWS Region | |
 | Duration | How long the lambda ran | ms |
 | BilledDuration | The amount of time billed for lambda execution | ms |
+| MemorySize | Amount of memory allocated for function. | mb |
+| MaxMemoryUsed | Maximum of memory the function execution actually used | mb |
+| InitDuration | Amount of time lambda to initially start-up | ms |
+| Intensity | Energy grid intensity inside executed region | g/kWh
+| Electricity | The amount of electricity used to execute lambda | kWh |
