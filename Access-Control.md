@@ -1,1 +1,1 @@
-For Github owners will have implicit access able to write to their repositories. Users that are not owners but have Github access to outside repos will need to be granted explicit permissions via key spaces row resources2 row.
+For Github owners will have implicit access able to write to their repositories. Users that are not owners but have Github access to outside repos will need to be granted explicit permissions via new key spaces resources2 row.
