@@ -8,4 +8,4 @@
 
 # Dashboard
 
-I would like to upload my photos an videos to hedge and offset the carbon emissions of my actions and storage usage.
+I would like to upload my photos and videos to hedge and offset the carbon emissions of my actions and storage usage. I’m not a developer who understands how to use a rest api. I need a simple drag and drop solution.
