@@ -1,7 +1,7 @@
 | Location  | Domain | Mapping |
 | ------------- | ------------- | ----------- |
-| N. Virginia  | https://us-east-1.emissionless.services  | eastus |
-| N. California  | https://us-west-1.emissionless.services | westus |
-| Ireland  | https://eu-west-1.emissionless.services | ukwest |
-| London  | https://eu-west-2.emissionless.services | uknorth |
-| Montreal | https://ca-central-1.emissionless.services | canadacentral |
+| N. Virginia  | https://us-east-1.octostore.earth  | eastus |
+| N. California  | https://us-west-1.octostore.earth | westus |
+| Ireland  | https://eu-west-1.octostore.earth | ukwest |
+| London  | https://eu-west-2.octostore.earth | uknorth |
+| Montreal | https://ca-central-1.octostore.earth | canadacentral |
