@@ -1,11 +1,7 @@
-| Location  | Domain |
-| ------------- | ------------- |
-| N. Virginia  | https://us-east-1.emissionless.services  |
-| N. California  | https://us-west-1.emissionless.services |
-| Ireland  | https://eu-west-1.emissionless.services |
-| London  | https://eu-west-2.emissionless.services |
-| Montreal | https://ca-central-1.emissionless.services |
-
-* Ireland needs to change to ukwest inside service mapping.
-* London needs to change to uknorth inside service mapping.
-* Montreal needs to be added as canadacentral
+| Location  | Domain | Mapping |
+| ------------- | ------------- | ----------- |
+| N. Virginia  | https://us-east-1.emissionless.services  | eastus |
+| N. California  | https://us-west-1.emissionless.services | westus |
+| Ireland  | https://eu-west-1.emissionless.services | ukwest |
+| London  | https://eu-west-2.emissionless.services | uknorth |
+| Montreal | https://ca-central-1.emissionless.services | canadacentral |
