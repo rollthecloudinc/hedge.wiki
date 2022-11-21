@@ -11,6 +11,8 @@ proxy-->london[London]
 proxy-->dublin[Dublin]
 proxy-->ashburn[Ashburn VA]
 proxy-->frankfurt[Frankfurt]
+proxy-->stockholm[Stockholm]
+proxy-->paris[Paris]
 proxy-->eastus
 subgraph AWS EDGE
 proxy
@@ -22,6 +24,8 @@ london
 dublin
 ashburn
 frankfurt
+stockholm
+paris
 end
 subgraph Azure Data Centers
 eastus
