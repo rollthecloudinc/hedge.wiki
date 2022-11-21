@@ -1,0 +1,1 @@
+Architecture of clean data store.
