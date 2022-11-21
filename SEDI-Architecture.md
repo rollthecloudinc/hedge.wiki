@@ -2,10 +2,13 @@ Architecture of clean data store.
 
 ```mermaid
 flowchart BT
-client-->us-east-1
-client-->eastus
+proxy-->northcali[North California]
+proxy-->eastus
+subgraph EDGE
+proxy
+end
 subgraph AWS
-us-east-1
+northcali
 end
 subgraph Azure
 eastus
