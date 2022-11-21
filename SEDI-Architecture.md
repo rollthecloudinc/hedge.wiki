@@ -1,4 +1,7 @@
-Architecture of clean data store.
+<img width="93" alt="Screen Shot 2022-11-21 at 4 21 36 PM" src="https://user-images.githubusercontent.com/73197190/203161183-95140a1c-69fa-4fb2-93c6-18c131fe8cea.png">
+SEDI
+
+Clean energy data store architecture.
 
 ```mermaid
 flowchart BT
