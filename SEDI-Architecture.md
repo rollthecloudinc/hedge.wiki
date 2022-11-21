@@ -12,7 +12,7 @@ proxy-->dublin[Dublin]
 proxy-->ashburn[Ashburn VA]
 proxy-->frankfurt[Frankfurt]
 proxy-->eastus
-subgraph EDGE
+subgraph AWS EDGE
 proxy
 end
 subgraph AWS Data Centers
