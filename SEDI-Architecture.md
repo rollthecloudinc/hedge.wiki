@@ -6,6 +6,7 @@ proxy-->sanfran[San Francisco]
 proxy-->montreal[Montreal]
 proxy-->london[London]
 proxy-->dublin[Dublin]
+proxy-->ashburn[Ashburn VA]
 proxy-->eastus
 subgraph EDGE
 proxy
@@ -15,6 +16,7 @@ sanfran
 montreal
 london
 dublin
+ashburn
 end
 subgraph Azure
 eastus
