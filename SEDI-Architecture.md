@@ -13,7 +13,9 @@ proxy-->ashburn[Ashburn VA]
 proxy-->frankfurt[Frankfurt]
 proxy-->stockholm[Stockholm]
 proxy-->paris[Paris]
-proxy-->eastus
+proxy-->denmark[Denmark]
+proxy-->newzealand[New Zealand]
+proxy-->Norway
 subgraph AWS EDGE
 proxy
 end
@@ -28,6 +30,8 @@ stockholm
 paris
 end
 subgraph Azure Data Centers
-eastus
+denmark
+newzealand
+norway
 end
 ```
