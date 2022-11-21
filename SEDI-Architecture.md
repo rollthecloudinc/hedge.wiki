@@ -15,7 +15,7 @@ proxy-->stockholm[Stockholm]
 proxy-->paris[Paris]
 proxy-->denmark[Denmark]
 proxy-->newzealand[New Zealand]
-proxy-->Norway
+proxy-->norway[Norway]
 subgraph AWS EDGE
 proxy
 end
