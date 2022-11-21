@@ -15,7 +15,7 @@ proxy-->eastus
 subgraph EDGE
 proxy
 end
-subgraph AWS
+subgraph AWS Data Centers
 sanfran
 montreal
 london
@@ -23,7 +23,7 @@ dublin
 ashburn
 frankfurt
 end
-subgraph Azure
+subgraph Azure Data Centers
 eastus
 end
 ```
