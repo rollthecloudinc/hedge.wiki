@@ -1,4 +1,4 @@
-Below you will find real world use cases demonstrating the Shapeshifter API for future projects.
+Below you will find real world use cases demonstrating the HEDGE store for future projects.
 
 ## A.) classifieds-ui.com
 
