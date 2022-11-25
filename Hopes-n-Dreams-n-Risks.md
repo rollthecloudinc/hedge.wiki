@@ -1,0 +1,1 @@
+Scratchpad for hedge adora lab questions about hopes, dreams, risks for hedge.
