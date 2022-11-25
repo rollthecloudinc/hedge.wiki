@@ -14,4 +14,6 @@ The next stage is to create a personalised roadmap of support and amplification 
 
 # Hopes
 
+How hedging can be introduced into both website front-ends and back-end services.
+
 # Risks
