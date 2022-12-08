@@ -4,7 +4,7 @@
 | Ashburn VA  | https://us-east-1.octostore.earth  | eastus | PJM DC (PJM_DC) |
 | San Fransisco  | https://us-west-1.octostore.earth | westus | - |
 | Dublin  | https://eu-west-1.octostore.earth | ukwest | Ireland (IE) |
-| London  | https://eu-west-2.octostore.earth | uknorth | - |
+| London  | https://eu-west-2.octostore.earth | uknorth | United Kingdom (UK) |
 | Frankfurt | https://eu-central-1.octostore.earth | germanywestcentral | - |
 | Stockholm | https://eu-north-1.octostore.earth | northeurope/swedencentral | - |
 
