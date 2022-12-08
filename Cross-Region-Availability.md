@@ -1,5 +1,5 @@
 | Location  | Domain | Mapping | Balancing Authority |
-| ------------- | ------------- | ----------- | ------------ | ------- |
+| ------------- | ------------- | ----------- | ------------ |
 | Montreal | https://ca-central-1.octostore.earth | canadacentral | Hydro Quebec (HQ) |
 | Ashburn VA  | https://us-east-1.octostore.earth  | eastus | PJM DC (PJM_DC) |
 | San Fransisco  | https://us-west-1.octostore.earth | westus | - |
