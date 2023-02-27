@@ -2,12 +2,12 @@
 * Multi Region Availability 
 * SCI Reporting
 
-- Get Started
+| Get Started
 
 1. Professional
 * Open Search
 
-- Subscribe
+| Subscribe
 
 ----------
 
