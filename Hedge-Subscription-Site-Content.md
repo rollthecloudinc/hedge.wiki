@@ -18,5 +18,7 @@ Further info about why each location is green, what type of energy is being used
 # Examples
 
 * Using HEDGE with React.
+  * AWS Cognito login and save object.
 * Using HEDGE with NodeJS
+  * AWS Cognito
 * Using HEDGE with Postman & Insomnia
