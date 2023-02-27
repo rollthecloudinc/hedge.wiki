@@ -10,7 +10,7 @@
 * Web hooks
 * Notifications
 
-| Subscribe
+| Get Started
 
 ----------
 
