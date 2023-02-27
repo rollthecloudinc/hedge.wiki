@@ -17,6 +17,10 @@ Further info about why each location is green, what type of energy is being used
 
 # Reporting
 
+Carbon saved by hedging.
+
+Graph?
+
 # Usage
 
 * Using HEDGE with React.
