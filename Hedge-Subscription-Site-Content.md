@@ -15,7 +15,7 @@ Page with map of green locations hedge is located.
 
 Further info about why each location is green, what type of energy is being used.
 
-# Examples
+# Usage
 
 * Using HEDGE with React.
   * AWS Cognito login and save object.
