@@ -11,9 +11,3 @@
 * Notifications
 
 | Get Started
-
-----------
-
-Features:
-
-* open search
