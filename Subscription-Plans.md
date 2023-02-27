@@ -1,11 +1,11 @@
-1. Free
+## Free
 * Multi Region Availability 
 * SCI Reporting
 * Validation
 
 | Get Started
 
-1. Professional
+## Professional
 * Open Search
 * Web hooks
 * Notifications
