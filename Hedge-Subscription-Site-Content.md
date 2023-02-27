@@ -2,7 +2,7 @@ The content for the hedge main site.
 
 # Intro Video
 
-Short video about what a climate aware database is.
+Short video about what a climate aware database is and how it is different from other databases like MySQL, Mongo, etc.
 
 # Subscription Plans
 
