@@ -1,3 +1,8 @@
+HEDGE is a climate aware content management platform for building low carbon websites.
+
+
+-------
+
 Serverless highly available, auto scaling, low latency, performant app services distributed across clouds devoted to tech sustainability.
 
 # Object storage
