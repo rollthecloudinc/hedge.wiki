@@ -1,4 +1,4 @@
-HEDGE is a climate aware content management platform for building low carbon websites.
+HEDGE is a climate aware content management platform for building low carbon websites. HEDGE reimagines the way websites are created without sacrificing performance, scalability, latency by being cloud native neutralizing infrastructure and resources.
 
 
 -------
