@@ -1,6 +1,4 @@
 ```yaml
-If you need to build multiple APIs, you can simply add multiple Bazel build commands in your workflow file. Here is an example:
-
 name: Bazel Build and Deploy to AWS
 
 on:
