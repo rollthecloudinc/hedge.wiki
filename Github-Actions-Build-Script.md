@@ -59,7 +59,7 @@ To use this workflow, you would need to add your AWS credentials, Cognito User P
 
 First, create a new file named cognito_auth.js in your repository and put the following content inside it:
 
-```yaml
+```nodejs
 const AWS = require('aws-sdk');
 const cognitoidentityserviceprovider = new AWS.CognitoIdentityServiceProvider();
 
