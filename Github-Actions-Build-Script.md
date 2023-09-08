@@ -50,3 +50,82 @@ jobs:
         AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
       run: serverless deploy
 ```
+
+# Separate action to login to cognito
+
+Sure, here's a simple example of a GitHub workflow that runs a Node.js script to authenticate with AWS Cognito and get a bearer token. This workflow uses GitHub's workflow_dispatch event, which allows you to manually trigger the workflow from GitHub's UI.
+
+To use this workflow, you would need to add your AWS credentials, Cognito User Pool ID, and Cognito Client ID as secrets in your GitHub repository.
+
+First, create a new file named cognito_auth.js in your repository and put the following content inside it:
+
+```yaml
+const AWS = require('aws-sdk');
+const cognitoidentityserviceprovider = new AWS.CognitoIdentityServiceProvider();
+
+const poolData = {
+  UserPoolId: process.env.USER_POOL_ID,
+  ClientId: process.env.CLIENT_ID
+};
+
+const authDetails = {
+  AuthFlow: 'ADMIN_USER_PASSWORD_AUTH',
+  ClientId: poolData.ClientId,
+  UserPoolId: poolData.UserPoolId,
+  AuthParameters: {
+    USERNAME: process.argv[2],
+    PASSWORD: process.argv[3]
+  }
+};
+
+cognitoidentityserviceprovider.adminInitiateAuth(authDetails, function(err, data) {
+  if (err) {
+    console.error(err);
+  } else {
+    console.log('Bearer token:', data.AuthenticationResult.IdToken);
+  }
+});
+```
+
+Then, create a new file named main.yml inside the .github/workflows directory in your repository and put the following content inside it:
+
+```yaml
+name: AWS Cognito Authentication
+
+on:
+  workflow_dispatch:
+    inputs:
+      username:
+        description: 'Cognito username'
+        required: true
+      password:
+        description: 'Cognito password'
+        required: true
+
+jobs:
+  authenticate:
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Check out code
+      uses: actions/checkout@v2
+
+    - name: Set up Node.js
+      uses: actions/setup-node@v2
+      with:
+        node-version: '14'
+
+    - name: Install AWS SDK
+      run: npm install aws-sdk
+
+    - name: Authenticate with AWS Cognito
+      env:
+        AWS_REGION: 'your-aws-region'  # replace 'your-aws-region' with your AWS region
+        AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
+        AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+        USER_POOL_ID: ${{ secrets.USER_POOL_ID }}
+        CLIENT_ID: ${{ secrets.CLIENT_ID }}
+      run: node cognito_auth.js ${{ github.event.inputs.username }} ${{ github.event.inputs.password }}
+```
+
+Replace 'your-aws-region' with your AWS region. This workflow can be triggered manually from the GitHub Actions tab in your repository. When triggering the workflow, you will be prompted to enter a username and password. The workflow will then run the Node.js script with these inputs and print out the bearer token.
