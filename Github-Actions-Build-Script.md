@@ -95,11 +95,16 @@ jobs:
         region: ['us-east-1', 'us-east-2', 'eu-east-1']
 
     steps:
-
     - name: Set up Node.js
       uses: actions/setup-node@v2
       with:
         node-version: '14'
+
+    - name: Update system packages
+      run: sudo apt-get update
+
+    - name: Install HTTPie
+      run: sudo apt-get install -y httpie
 
     - name: Install AWS SDK
       run: npm install aws-sdk
@@ -111,7 +116,14 @@ jobs:
         AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
         USER_POOL_ID: ${{ secrets.USER_POOL_ID }}
         CLIENT_ID: ${{ secrets.CLIENT_ID }}
-      run: node bin/cognito_auth.js ${{ secrets.ADMIN_USERNAME }} ${{ secrets.ADMIN_PASSWORD }}
+      run: |
+        # Here you should add a script or command that will authenticate with AWS Cognito and return a JWT token
+        # The JWT token should be stored in an environment variable for the next step
+        export TOKEN=$(node your_auth_script.js)
+        
+    - name: Run HTTP POST tests
+      run: |
+        http POST https://${{ matrix.region }}.climateaware.eco/db Authorization:"Bearer $TOKEN"
 ```
 
 -----
