@@ -1,5 +1,4 @@
-todo: Need to run test-
-
+**hedge-deploy.yaml**
 ```yaml
 name: Bazel Build and Deploy to AWS
 
@@ -58,6 +57,11 @@ jobs:
         AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
       run: serverless deploy
 ```
+
+**hedge-test.yaml**
+
+todos:
+* Need to run test for each available region (prod only)
 
 ```yaml
 name: Regression Test Hedge
