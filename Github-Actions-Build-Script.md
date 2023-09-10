@@ -58,6 +58,12 @@ jobs:
     - name: Bazel build //api/stream
       run: bazel build //api/stream
 
+    - name: Test Serverless Framework function locally with API Gateway event
+      run: sls invoke local -f hello -p event.json
+      env:
+        AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
+        AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+
     - name: Deploy to AWS using Serverless
       env:
         AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
