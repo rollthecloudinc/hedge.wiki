@@ -1,4 +1,8 @@
 **hedge-deploy.yaml**
+
+todos:
+* add local testing before deployment
+
 ```yaml
 name: Bazel Build and Deploy to AWS
 
