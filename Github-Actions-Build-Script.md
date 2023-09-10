@@ -129,3 +129,9 @@ jobs:
 ```
 
 Replace 'your-aws-region' with your AWS region. This workflow can be triggered manually from the GitHub Actions tab in your repository. When triggering the workflow, you will be prompted to enter a username and password. The workflow will then run the Node.js script with these inputs and print out the bearer token.
+
+-----
+
+* .workflow
+  * hedge-deploy.yaml
+  * hedge-test.yaml (runs after hedge deploy)
