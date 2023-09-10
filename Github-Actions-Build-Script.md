@@ -4,6 +4,8 @@ todos:
 * add local testing before deployment
   * Each lambda should be tested at least one test
 
+Create new folder at top for test data json files to replicate api gateway input.
+
 ```yaml
 name: Bazel Build and Deploy to AWS
 
