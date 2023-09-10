@@ -134,4 +134,7 @@ Replace 'your-aws-region' with your AWS region. This workflow can be triggered m
 
 * .workflow
   * hedge-deploy.yaml
+    * builds hedge
+    * tests locally
+    * deploys to aws
   * hedge-test.yaml (runs after hedge deploy) - uses http pie to verify endpoints using hedge-objects-dev and hedge-objects-prod
