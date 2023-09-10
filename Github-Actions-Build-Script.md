@@ -36,8 +36,8 @@ jobs:
     - name: Check out code into the Go module directory
       uses: actions/checkout@v2
 
-    - name: Install Serverless Framework
-      run: npm install -g serverless
+    - name: Install dependencies
+      run: npm ci
 
     - name: Install Bazel
       run: |
