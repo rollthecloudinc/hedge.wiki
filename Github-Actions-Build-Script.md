@@ -90,6 +90,9 @@ on:
 jobs:
   build_and_deploy:
     runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        region: ['us-east-1', 'us-east-2', 'eu-east-1']
 
     steps:
 
