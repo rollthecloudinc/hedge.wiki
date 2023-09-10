@@ -2,6 +2,7 @@
 
 todos:
 * add local testing before deployment
+  * Each lambda should be tested at least one test
 
 ```yaml
 name: Bazel Build and Deploy to AWS
