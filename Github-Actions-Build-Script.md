@@ -1,3 +1,5 @@
+todo: Need to run test-
+
 ```yaml
 name: Bazel Build and Deploy to AWS
 
@@ -25,9 +27,6 @@ jobs:
     - name: Check out code into the Go module directory
       uses: actions/checkout@v2
 
-    - name: Install AWS SDK
-      run: npm install aws-sdk
-
     - name: Install Serverless Framework
       run: npm install -g serverless
 
@@ -53,6 +52,34 @@ jobs:
     - name: Bazel build //api/stream
       run: bazel build //api/stream
 
+    - name: Deploy to AWS using Serverless
+      env:
+        AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
+        AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+      run: serverless deploy
+```
+
+```yaml
+name: Regression Test Hedge
+
+on:
+  push:
+    branches: [ master ]
+
+jobs:
+  build_and_deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+
+    - name: Set up Node.js
+      uses: actions/setup-node@v2
+      with:
+        node-version: '14'
+
+    - name: Install AWS SDK
+      run: npm install aws-sdk
+
     - name: Authenticate with AWS Cognito
       env:
         AWS_REGION: 'your-aws-region'  # replace 'your-aws-region' with your AWS region
@@ -61,12 +88,6 @@ jobs:
         USER_POOL_ID: ${{ secrets.USER_POOL_ID }}
         CLIENT_ID: ${{ secrets.CLIENT_ID }}
       run: node bin/cognito_auth.js ${{ secrets.ADMIN_USERNAME }} ${{ secrets.ADMIN_PASSWORD }}
-
-    - name: Deploy to AWS using Serverless
-      env:
-        AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
-        AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
-      run: serverless deploy
 ```
 
 # Separate action to login to cognito
