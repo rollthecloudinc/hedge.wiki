@@ -3,6 +3,7 @@
 todos:
 * add local testing before deployment
   * Each lambda should be tested at least one test
+* create private.dev.json and private.prod.json files for configuration
 
 Create new folder at top for test data json files to replicate api gateway input.
 
