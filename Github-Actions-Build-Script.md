@@ -6,6 +6,7 @@ todos:
 * create private.dev.json and private.prod.json files for configuration
   * We could probably just put them in a encrypted s3 bucket and pull from there.
   * We could also add some as variables others as variables to repo, branch settings and dynamically build the json file, write. This is probably more secure option.
+* Only run when changes are made to files relevant to the hedge api. For example, don't run when change made to proxy.
 
 Create new folder at top for test data json files to replicate api gateway input.
 
