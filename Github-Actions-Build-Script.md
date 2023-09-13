@@ -14,6 +14,13 @@ todos:
   * api/entity/rtc-vertigo-dev.private-key.pem
   * api/entity/rtc-vertigo-prod.private-key.pem
 
+jobs:
+1. build golang programs via bazel > artifact
+1. generate JSON config > artifact
+1. generate pem > artifact
+1. local test
+1. serverless upload
+
 Create new folder at top for test data json files to replicate api gateway input.
 
 ```yaml
