@@ -9,6 +9,7 @@ todos:
 * Only run when changes are made to files relevant to the hedge api. For example, don't run when change made to proxy.
 * Organization
   * We could use artifacts to separate things into different jobs or even probably use s3.
+  * We could create private repo hedge-build and store the artifacts there instead. Completely free, retension forever
 * pems need to be added - generated
   * api/entity/rtc-vertigo-dev.private-key.pem
   * api/entity/rtc-vertigo-prod.private-key.pem
