@@ -20,6 +20,7 @@ jobs:
 1. generate pem > artifact
 1. local test
 1. serverless upload - prod = matrix
+1. clean-up artifacts
 
 Create new folder at top for test data json files to replicate api gateway input.
 
