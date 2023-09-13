@@ -97,12 +97,13 @@ jobs:
               "wattTimePassword": $wattTimePassword,
               "cloudName": $cloudName,
               "githubMarketplaceWebookSecret": $githubMarketplaceWebookSecret
-            }' > prod.private.json
-      - name: Upload JSON file
+            }' > private.prod.json
+
+      - name: Upload JSON Config file
         uses: actions/upload-artifact@v2
         with:
-          name: JSON file
-          path: prod.private.json
+          name: JSON Config file
+          path: private.prod.json
 
 
   build_and_deploy:
