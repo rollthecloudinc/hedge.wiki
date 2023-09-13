@@ -381,3 +381,46 @@ jobs:
           name: JSON file
           path: prod.private.json
 ```
+
+Cleaner approach using jq
+
+```yaml
+name: Generate JSON file
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+
+env:
+  DEFAULT_USERNAME: 'your-username'
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v2
+
+      - name: Install jq
+        run: sudo apt-get install jq
+
+      - name: Generate JSON file
+        run: |
+          jq -n \
+            --arg username "$DEFAULT_USERNAME" \
+            --arg password "$DEFAULT_PASSWORD" \
+            '{username: $username, password: $password}' > prod.private.json
+        env:
+          DEFAULT_PASSWORD: ${{ secrets.DEFAULT_PASSWORD }}
+
+      - name: Upload JSON file
+        uses: actions/upload-artifact@v2
+        with:
+          name: JSON file
+          path: prod.private.json
+```
