@@ -9,6 +9,9 @@ todos:
 * Only run when changes are made to files relevant to the hedge api. For example, don't run when change made to proxy.
 * Organization
   * We could use artifacts to separate things into different jobs or even probably use s3.
+* pems need to be added - generated
+  * api/entity/rtc-vertigo-dev.private-key.pem
+  * api/entity/rtc-vertigo-prod.private-key.pem
 
 Create new folder at top for test data json files to replicate api gateway input.
 
