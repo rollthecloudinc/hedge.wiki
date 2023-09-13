@@ -31,7 +31,7 @@ jobs:
       - name: Install jq
         run: sudo apt-get install jq
 
-      - name: Generate JSON file
+      - name: Generate JSON Config file
         run: |
           jq -n \
             --arg elasticUrl "${{ secrets.ELASTIC_URL }}" \
