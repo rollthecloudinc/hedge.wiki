@@ -339,3 +339,45 @@ Replace 'your-aws-region' with your AWS region. This workflow can be triggered m
     * tests locally
     * deploys to aws
   * hedge-test.yaml (runs after hedge deploy) - uses http pie to verify endpoints using hedge-objects-dev and hedge-objects-prod
+
+
+------
+
+Example og using a github action to generate a json file for the config json using environment vars.
+
+```yaml
+name: Generate JSON file
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+
+env:
+  DEFAULT_USERNAME: 'your-username'
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v2
+
+      - name: Generate JSON file
+        run: |
+          echo '{
+            "username": "${{ env.DEFAULT_USERNAME }}",
+            "password": "${{ secrets.DEFAULT_PASSWORD }}"
+          }' > prod.private.json
+        shell: bash
+
+      - name: Upload JSON file
+        uses: actions/upload-artifact@v2
+        with:
+          name: JSON file
+          path: prod.private.json
+```
