@@ -424,3 +424,95 @@ jobs:
           name: JSON file
           path: prod.private.json
 ```
+
+Using our variables
+
+```yaml
+name: Generate JSON file
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v2
+
+      - name: Install jq
+        run: sudo apt-get install jq
+
+      - name: Generate JSON file
+        run: |
+          jq -n \
+            --arg elasticUrl "${{ secrets.ELASTIC_URL }}" \
+            --arg keyspaceUsername "${{ secrets.KEYSPACE_USERNAME }}" \
+            --arg keyspacePassword "${{ secrets.KEYSPACE_PASSWORD }}" \
+            --arg apigatewayEndpoint "${{ secrets.APIGATEWAY_ENDPOINT }}" \
+            --arg userPoolId "${{ secrets.USER_POOL_ID }}" \
+            --arg userPoolArn "${{ secrets.USER_POOL_ARN }}" \
+            --arg identityPoolId "${{ secrets.IDENTITY_POOL_ID }}" \
+            --arg issuer "${{ secrets.ISSUER }}" \
+            --arg cognitoAppClientId "${{ secrets.COGNITO_APP_CLIENT_ID }}" \
+            --arg bucketName "${{ secrets.BUCKET_NAME }}" \
+            --arg proxyAveDomain "${{ secrets.PROXY_AVE_DOMAIN }}" \
+            --arg aveApikey "${{ secrets.AVE_APIKEY }}" \
+            --arg proxyCarbonAwareDomain "${{ secrets.PROXY_CARBON_AWARE_DOMAIN }}" \
+            --arg githubToken "${{ secrets.GITHUB_TOKEN }}" \
+            --arg githubBranch "${{ secrets.GITHUB_BRANCH }}" \
+            --arg githubAppId "${{ secrets.GITHUB_APP_ID }}" \
+            --arg githubAppClientId "${{ secrets.GITHUB_APP_CLIENT_ID }}" \
+            --arg githubAppClientSecret "${{ secrets.GITHUB_APP_CLIENT_SECRET }}" \
+            --arg hedgeEnabled "${{ secrets.HEDGE_ENABLED }}" \
+            --arg hedgeDomain "${{ secrets.HEDGE_DOMAIN }}" \
+            --arg hedgeCertArn "${{ secrets.HEDGE_CERT_ARN }}" \
+            --arg hedgeOriginAccessIdentity "${{ secrets.HEDGE_ORIGIN_ACCESS_IDENTITY }}" \
+            --arg hedgeCachePolicyId "${{ secrets.HEDGE_CACHE_POLICY_ID }}" \
+            --arg hedgeOriginPath "${{ secrets.HEDGE_ORIGIN_PATH }}" \
+            --arg awsAccountId "${{ secrets.AWS_ACCOUNT_ID }}" \
+            --arg defaultSigningUsername "${{ secrets.DEFAULT_SIGNING_USERNAME }}" \
+            --arg defaultSigningPassword "${{ secrets.DEFAULT_SIGNING_PASSWORD }}" \
+            --arg wattTimeUsername "${{ secrets.WATTTIME_USERNAME }}" \
+            --arg wattTimePassword "${{ secrets.WATTTIME_PASSWORD }}" \
+            --arg cloudName "${{ secrets.CLOUD_NAME }}" \
+            --arg githubMarketplaceWebookSecret "${{ secrets.GITHUB_MARKETPLACE_WEBHOOK_SECRET }}" \
+            '{
+              "elasticUrl": $elasticUrl,
+              "keyspaceUsername": $keyspaceUsername,
+              "keyspacePassword": $keyspacePassword,
+              "apigatewayEndpoint": $apigatewayEndpoint,
+              "userPoolId": $userPoolId,
+              "userPoolArn": $userPoolArn,
+              "identityPoolId": $identityPoolId,
+              "issuer": $issuer,
+              "cognitoAppClientId": $cognitoAppClientId,
+              "bucketName": $bucketName,
+              "proxyAveDomain": $proxyAveDomain,
+              "aveApikey": $aveApikey,
+              "proxyCarbonAwareDomain": $proxyCarbonAwareDomain,
+              "githubToken": $githubToken,
+              "githubBranch": $githubBranch,
+              "githubAppId": $githubAppId,
+              "githubAppClientId": $githubAppClientId,
+              "githubAppClientSecret": $githubAppClientSecret,
+              "hedgeEnabled": $hedgeEnabled,
+              "hedgeDomain": $hedgeDomain,
+              "hedgeCertArn": $hedgeCertArn,
+              "hedgeOriginAccessIdentity": $hedgeOriginAccessIdentity,
+              "hedgeCachePolicyId": $hedgeCachePolicyId,
+              "hedgeOriginPath": $hedgeOriginPath,
+              "awsAccountId": $awsAccountId,
+              "defaultSigningUsername": $defaultSigningUsername,
+              "defaultSigningPassword": $defaultSigningPassword,
+              "wattTimeUsername": $wattTimeUsername,
+              "wattTimePassword": $wattTimePassword,
+              "cloudName": $cloudName,
+              "githubMarketplaceWebookSecret": $githubMarketplaceWebookSecret
+            }' > prod.private.json
