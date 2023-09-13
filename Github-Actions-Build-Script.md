@@ -129,6 +129,11 @@ jobs:
     - name: Install dependencies
       run: npm ci
 
+    - name: Download JSON Config file
+      uses: actions/download-artifact@v2
+      with:
+        name: JSON Config file
+
     - name: Install Bazel
       run: |
         sudo apt-get install curl
