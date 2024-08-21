@@ -11,6 +11,7 @@ Extract real data from documents. Photos should probably be handled separately. 
 Origins:
 * fax
 * drop ie. github repo, cdn, etc.
+* direct api upload w/ bulk support as well
 
 Types:
 * Books
