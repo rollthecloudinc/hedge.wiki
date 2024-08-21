@@ -2,7 +2,7 @@ Ai and machine learning post-processing for documents and images.
 
 ## Signature Matching
 
-Match signatures across separate documents.
+Match signatures across separate documents. Including accuracy estimates.
 
 ## Doc to Data
 
