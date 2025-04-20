@@ -1,6 +1,6 @@
 This will be something.
 
-How something defined existence.
+How existence defines something.
 
 - Philosophies
 - Patterns
