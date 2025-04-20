@@ -1,3 +1,3 @@
 - Philosophies
 - Patterns
-- Frameworks
+- Platforms
