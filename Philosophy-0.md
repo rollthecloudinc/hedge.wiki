@@ -14,4 +14,6 @@ Understanding nothing is everything.
 
 Nothing is more real than something that exists.
 
+Nothing is everywhere.
+
 Nothing matters more than something.
