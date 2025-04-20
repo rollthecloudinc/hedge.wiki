@@ -1,1 +1,1 @@
-This will describe how nothing exists and can be built.
+This will describe nothing.
