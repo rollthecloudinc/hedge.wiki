@@ -1,4 +1,4 @@
-This will describe how something can be built.
+This will be something.
 
 - Philosophies
 - Patterns
