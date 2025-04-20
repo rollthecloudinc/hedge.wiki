@@ -1,0 +1,3 @@
+- Philosophies
+- Patterns
+- Methods
