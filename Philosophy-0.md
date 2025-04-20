@@ -12,4 +12,4 @@ Thought nor space and time can be touched but its real. If thought is real then 
 
 Understanding nothing is everything.
 
-Nothing exists nut more real than something that does exist.
+Nothing is more real than something that exists.
