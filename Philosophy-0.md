@@ -11,3 +11,5 @@ The other certainty is infinity has a center. Between two points regardless of w
 Thought nor space and time can be touched but its real. If thought is real then everything is nothing.
 
 Understanding nothing is everything.
+
+Nothing exists nut more real than something that does exist.
