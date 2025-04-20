@@ -2,5 +2,5 @@ This will be something.
 
 How existence defines something.
 
-- Philosophies / Idea
-- Platforms / execution
+- Philosophies / Idea / mind
+- Platforms / execution / body
