@@ -1,3 +1,4 @@
 - Philosophies
 - Patterns
 - Methods
+- Frameworks
