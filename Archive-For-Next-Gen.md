@@ -1,0 +1,1 @@
+Muli-Cloud native sustainable, distributed CRUD, automation and search system with carbon footprint tracking adaptable to anything.
