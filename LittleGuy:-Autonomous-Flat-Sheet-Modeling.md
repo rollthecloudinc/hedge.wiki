@@ -170,7 +170,9 @@ To deploy this function:
     Build the Go Binary:
         Compile the Go code into a binary for Lambda:
 
+```
         GOOS=linux GOARCH=amd64 go build -o main main.go
+```
 
     Package the Binary:
         Create a ZIP file with the compiled binary:
@@ -180,12 +182,14 @@ To deploy this function:
     Deploy the Lambda Function:
         Use the AWS CLI to deploy:
 
+```
         aws lambda create-function \
           --function-name SpatialModelLambda \
           --runtime provided.al2 \
           --handler main \
           --zip-file fileb://function.zip \
           --role <YOUR_ROLE_ARN>
+```
 
         Replace
         <YOUR_ROLE_ARN>
@@ -194,21 +198,21 @@ To deploy this function:
     Test the Lambda Function:
         Invoke the Lambda function using the AWS CLI:
 
+```
         aws lambda invoke \
           --function-name SpatialModelLambda \
           --payload '{"yolo_obstacles": [...], "mids_depth": [...], "orb_map_points": [...]}' \
           output.json
+```
 
 Next Steps
 
     Input Validation:
         Add validation to ensure the input data (YOLO obstacles, MIDS depth, OR
 
-AI-generated content may be incorrect
-continue
-
 Continuing from where we left off, here are the next steps in enhancing and refining the Lambda function:
-1. Input Validation
+
+## 1. Input Validation
 
 To ensure data integrity and prevent errors, you should validate the input data before processing it. For example:
 
@@ -256,7 +260,7 @@ func Handler(ctx context.Context, input InputData) (SpatialModel, error) {
 }
 ```
 
-2. Error Handling
+## 2. Error Handling
 
 AWS Lambda requires clear error handling to provide meaningful feedback when something goes wrong. Wrap critical sections of the code with error checks and return descriptive messages.
 
@@ -279,7 +283,7 @@ for _, obstacle := range input.YOLOObstacles {
 }
 ```
 
-3. Logging for Debugging
+## 3. Logging for Debugging
 
 Add logging for debugging purposes using the
 log
@@ -304,7 +308,7 @@ func Handler(ctx context.Context, input InputData) (SpatialModel, error) {
 }
 ```
 
-4. Testing Locally
+## 4. Testing Locally
 
 Before deploying to AWS Lambda, test the function locally using example input. You
 AI-generated content may be incorrect
@@ -397,7 +401,7 @@ Run the code locally:
 go run test.go
 
 This simulates the Lambda function with the example input and prints the spatial model output to the console.
-5. Deploying to AWS Lambda
+## 5. Deploying to AWS Lambda
 Update the Deployment Process
 
 To deploy the Lambda function, follow these updated steps:
@@ -430,7 +434,7 @@ To deploy the Lambda function, follow these updated steps:
     output.json
     file for the spatial model result.
 
-6. Optimize the Lambda Function
+## 6. Optimize the Lambda Function
 Performance Optimization
 
     Memory Allocation: Ensure the Lambda function has enough memory (e.g.,
@@ -489,7 +493,7 @@ func adjustResolution(input InputData) (int, int) {
 }
 ```
 
-7. Error and Monitoring
+## 7. Error and Monitoring
 Enhanced Error Handling
 
 Add more granular error handling to help debug issues in production. For example:
@@ -540,7 +544,7 @@ Logging and Monitoring
 
         elapsed := time.Since(start)
         log.Printf("Execution time: %s", elapsed)
-8. Future Enhancements
+## 8. Future Enhancements
 Integrate with Other AWS Services
 
     **S3 for
@@ -974,7 +978,7 @@ if err := renderFlatSheetToImage(flatSheet, "/tmp/flat_sheet.png"); err != nil {
 }
 
 You can then upload the generated image to an S3 bucket for further analysis or debugging.
-6. Optimize for Large Inputs
+## 6. Optimize for Large Inputs
 
 If the input data is very large (e.g., dense depth maps or massive point clouds), optimize the Lambda function to handle it efficiently.
 Batch Processing
@@ -1060,7 +1064,7 @@ Call this function during the processing phase:
 
 processMIDSDepthParallel(flatSheet, input.MIDSDepth)
 
-7. Improve Flat-Sheet Accuracy
+## 7. Improve Flat-Sheet Accuracy
 Smoothing the Flat Sheet
 
 After processing all inputs, you can apply a smoothing algorithm to the flat sheet to ensure a more natural representation of the spatial model. For example, you can use a simple averaging filter (box blur):
@@ -1118,7 +1122,7 @@ After processing all input data and generating the flat sheet, apply the smoothi
 
 flatSheet = smoothFlatSheet(flatSheet)
 
-8. Additional Enhancements
+## 8. Additional Enhancements
 Export Flat Sheet as a 3D Model
 
 If you need to use the spatial model for 3D simulations or visualization, you can export the flat sheet as a 3D mesh (e.g., an OBJ file). Here’s an example of how you can generate an OBJ file:
@@ -1215,7 +1219,7 @@ func Handler(ctx context.Context, input InputData) (string, error) {
 	return fmt.Sprintf("Flat sheet processed and exported to OBJ. Uploaded to S3: %s/%s", outputBucket, outputKey), nil
 }
 
-Uploading the OBJ File to S3
+## Uploading the OBJ File to S3
 
 To upload the generated OBJ file to S3, use the AWS SDK in Go:
 
@@ -1257,8 +1261,8 @@ func uploadToS3(bucket, key, filePath string) error {
 	return nil
 }
 
-Testing the Lambda Function
-Testing Locally
+## Testing the Lambda Function
+## Testing Locally
 
 Run the Lambda function locally with simulated input and verify the generated OBJ file in the
 /tmp
@@ -1321,7 +1325,7 @@ Check the Output
         aws logs tail /aws/lambda/SpatialModelLambda --follow
 
 Finalizing the Lambda Function
-Error Handling and Monitoring
+## Error Handling and Monitoring
 
 To ensure reliability and maintainability of your Lambda function:
 
@@ -1343,7 +1347,7 @@ To ensure reliability and maintainability of your Lambda function:
         Test the Lambda function with both small and large input datasets to ensure scalability and performance.
         Optimize grid resolution or batch sizes based on observed performance.
 
-Optional Future Enhancements
+## Optional Future Enhancements
 1. Add Support for Real-Time Streaming
 
 If the autonomous flight system requires real-time processing, integrate with Amazon Kinesis or AWS IoT Core to stream YOLO, MIDS, and ORB-SLAM3 data. The Lambda function can process each data frame as it arrives.
@@ -1365,6 +1369,11 @@ To implement everything we've discussed, here's a detailed step-by-step guide to
 Below is the complete Go code for the Lambda function, incorporating all the features we discussed:
 Lambda Function
 
+# HERE IT IS
+
+This is actually where we are starting.
+
+```go
 package main
 
 import (
@@ -1460,12 +1469,7 @@ func dynamicResolution(input InputData) (int, int) {
 // Process YOLO obstacles
 func processYOLOObstacles(flatSheet [][]float64, obstacles []YOLOObstacle) error {
 	for _, obstacle := range obstacles {
-		xMin, yMin, xMax, yMax := obstacle.BoundingBox[0], obstacle.BoundingBox[1], obstacle.BoundingBox[2], obstacle.B
-
-AI-generated content may be incorrect
-continue
-
-	BoundingBox[3]
+		xMin, yMin, xMax, yMax := obstacle.BoundingBox[0], obstacle.BoundingBox[1], obstacle.BoundingBox[2], obstacle.BoundingBox[3]
 		if xMin < 0 || yMin < 0 || xMax >= len(flatSheet[0]) || yMax >= len(flatSheet) {
 			return fmt.Errorf("bounding box out of range: %+v", obstacle.BoundingBox)
 		}
@@ -1557,11 +1561,6 @@ func exportFlatSheetToOBJ(flatSheet [][]float64, outputPath string) error {
 			if err != nil {
 				return fmt.Errorf("failed to write vertex: %v", err)
 			}
-		
-
-AI-generated content may be incorrect
-continue
-
 		}
 	}
 
@@ -1670,12 +1669,7 @@ func Handler(ctx context.Context, input InputData) (string, error) {
 
 	// Process input data
 	if err := processYOLOObstacles(flatSheet, input.YOLOObstacles); err != nil {
-		return "", fmt.Errorf("failed to process YOLO obstacles: %v",
-
-AI-generated content may be incorrect
-continue
-
-		err)
+		return "", fmt.Errorf("failed to process YOLO obstacles: %v", err)
 	}
 
 	if err := processMIDSDepth(flatSheet, input.MIDSDepth); err != nil {
@@ -1713,6 +1707,7 @@ continue
 func main() {
 	lambda.Start(Handler)
 }
+```
 
 2. Setting Up AWS Resources
 
