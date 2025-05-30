@@ -22,6 +22,8 @@ Workflow:
 2. Complete Architecture Implementation
 Code for Kafka Producer and Consumer (Edge Devices)
 Kafka Producer (Edge Device):
+
+```go
 package main
 
 import (
@@ -88,7 +90,11 @@ func main() {
         }
         fmt.Println("Data sent to Kafka")
 }
+```
+
 Kafka Consumer (Edge Device):
+
+```go
 package main
 
 import (
@@ -103,12 +109,9 @@ import (
 type InputData struct {
         YOLOObstacles []YOLOObstacle `json:"yolo_obstacles"`
         MIDSDepth     [][]float64    `json:"mids_depth"`
-        ORBMapPoints  []MapPoint    
-AI-generated content may be incorrect
-continue
-Sure! Here’s the continuation of the Kafka consumer code on the edge, followed by the AWS implementation with an SQS-based lightweight streaming alternative and integration with Neo4j.
+        ORBMapPoints  []MapPoint     `json:"map_point"`
+}    
 
-Kafka Consumer (Edge Device - Continued)
 type YOLOObstacle struct {
         Type        string  `json:"type"`
         BoundingBox [4]int  `json:"bounding_box"`
@@ -152,6 +155,7 @@ func main() {
                 // Send the data to the cloud (e.g., via REST API or AWS SQS)
         }
 }
+```
 
 3. AWS Implementation: Lightweight Streaming with SQS
 For the AWS implementation, we replace Kafka with Amazon SQS, which is cost-effective and serverless. SQS allows edge devices to push data to the cloud, and AWS Lambda can process the messages.
