@@ -1,3 +1,9 @@
+Bazel build disable blzmod and use workspace instead for now until migrated to blzmod. 
+```bash
+bazel build //func/grant_access --enable_bzlmod=false --enab
+le_workspace=true
+```
+
 # Bazel / Gazelle
 
 ## Add New Library
