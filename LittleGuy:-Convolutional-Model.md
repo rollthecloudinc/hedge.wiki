@@ -151,3 +151,374 @@ def process_directory(input_dir, output_dir, model):
         except Exception as e:
             print(f"Error processing file {file_path}: {e}")
 ```
+This function,
+
+`process_directory`
+
+, is responsible for processing all files in a specified input directory using a segmentation model and saving the results to the output directory. Let’s break it down step by step:
+
+----------
+
+### **Function Definition**
+
+`def  process_directory(input_dir, output_dir, model):` 
+
+-   `input_dir`
+    
+    : This is the path to the directory containing the input files (images/videos) to be processed.
+-   `output_dir`
+    
+    : This is the path to the directory where processed files will be saved.
+-   `model`
+    
+    : This is the pre-trained segmentation model (e.g., the DeepLabV3 model loaded earlier) that will be applied to the files in the input directory.
+
+----------
+
+### **Step 1: Organize Output Directories**
+
+`images_output_dir, videos_output_dir = organize_output(output_dir)` 
+
+-   The function calls
+    
+    `organize_output(output_dir)`
+    
+    , which presumably:
+    -   Creates subdirectories within the
+        
+        `output_dir`
+        
+        for images and videos.
+    -   Returns the paths to these subdirectories (
+        
+        `images_output_dir`
+        
+        for processed images, and
+        
+        `videos_output_dir`
+        
+        for processed videos).
+-   This ensures that processed files are saved in organized locations.
+
+----------
+
+### **Step 2: Iterate Through Files in the Input Directory**
+
+`for file_name in os.listdir(input_dir):  file_path = os.path.join(input_dir, file_name)` 
+
+-   `os.listdir(input_dir)`
+    
+    : Lists all files in the
+    
+    `input_dir`
+    
+    .
+-   `os.path.join(input_dir, file_name)`
+    
+    : Constructs the full file path by combining the directory path and the file name.
+-   The loop iterates over each file in the directory for processing.
+
+----------
+
+### **Step 3: Process Each File**
+
+The function then checks the type of each file (image or video) and processes it accordingly:
+
+#### **Process Images**
+
+`if file_name.lower().endswith(('.jpg',  '.png',  '.jpeg')):   print(f"Processing image: {file_path}")  process_image(file_path, model, images_output_dir)` 
+
+-   `file_name.lower().endswith(('.jpg', '.png', '.jpeg'))`
+    
+    : Checks if the file name ends with common image file extensions (case-insensitive).
+-   `print(f"Processing image: {file_path}")`
+    
+    : Prints a message indicating that an image file is being processed.
+-   `process_image(file_path, model, images_output_dir)`
+    
+    :
+    -   This function (likely defined elsewhere) processes the image file using the segmentation model (
+        
+        `model`
+        
+        ).
+    -   The processed image is saved to the
+        
+        `images_output_dir`
+        
+        .
+
+#### **Process Videos**
+
+`elif file_name.lower().endswith(('.mp4',  '.avi',  '.mov',  '.mkv')):   print(f"Processing video: {file_path}")  process_video(file_path, model, videos_output_dir)` 
+
+-   `file_name.lower().endswith(('.mp4', '.avi', '.mov', '.mkv'))`
+    
+    : Checks if the file name ends with common video file extensions (case-insensitive).
+-   `print(f"Processing video: {file_path}")`
+    
+    : Prints a message indicating that a video file is being processed.
+-   `process_video(file_path, model, videos_output_dir)`
+    
+    :
+    -   This function (likely defined elsewhere) processes the video file using the segmentation model (
+        
+        `model`
+        
+        ).
+    -   The processed video is saved to the
+        
+        `videos_output_dir`
+        
+        .
+
+#### **Skip Unsupported Files**
+
+`else:   print(f"Skipping unsupported file: {file_path}")` 
+
+-   If the file does not match any of the recognized extensions (images or videos), it is skipped.
+-   `print(f"Skipping unsupported file: {file_path}")`
+    
+    : Prints a message indicating that
+
+AI-generated content may be incorrect
+
+continue
+
+Certainly! Continuing from where we left off:
+
+----------
+
+### **Step 4: Skip Unsupported Files (continued)**
+
+`else:   print(f"Skipping unsupported file: {file_path}")` 
+
+-   If the file is not an image or video (i.e., it doesn't match the specified file extensions), it is ignored.
+-   The script provides feedback to the user, indicating that the file was skipped.
+
+----------
+
+### **Step 5: Handle Errors Gracefully**
+
+`except Exception as e:   print(f"Error processing file {file_path}: {e}")` 
+
+-   If any error occurs while processing a file (either an image or a video), the
+    
+    `try-except`
+    
+    block ensures that:
+    1.  The script does not crash.
+    2.  The error is logged so the user knows which file caused the issue and what the error was.
+-   `Exception as e`
+    
+    : Captures the error message (stored in
+    
+    `e`
+    
+    ) and prints it alongside the file path.
+
+----------
+
+### **Summary of Function Behavior**
+
+1.  The
+    
+    `process_directory`
+    
+    function organizes the output directory by creating subdirectories for images and videos.
+2.  It iterates through all files in the
+    
+    `input_dir`
+    
+    , checking their type based on file extensions:
+    -   If it's an image (
+        
+        `.jpg`
+        
+        ,
+        
+        `.png`
+        
+        ,
+        
+        `.jpeg`
+        
+        ), it calls
+        
+        `process_image`
+        
+        .
+    -   If it's a video (
+        
+        `.mp4`
+        
+        ,
+        
+        `.avi`
+        
+        ,
+        
+        `.mov`
+        
+        ,
+        
+        `.mkv`
+        
+        ), it calls
+        
+        `process_video`
+        
+        .
+    -   If it's neither, it skips the file and logs a message.
+3.  If an error occurs during processing, the function catches the exception and logs the error, preventing the script from terminating prematurely.
+
+----------
+
+### **Key Assumptions**
+
+-   The functions
+    
+    `organize_output`
+    
+    ,
+    
+    `process_image`
+    
+    , and
+    
+    `process_video`
+    
+    are defined elsewhere in the codebase and handle the actual processing tasks:
+    -   `organize_output(output_dir)`
+        
+        : Creates and returns paths to subdirectories for saving processed images and videos.
+    -   `process_image(file_path, model, images_output_dir)`
+        
+        : Applies the segmentation model to an image and saves the result to the
+        
+        `images_output_dir`
+        
+        .
+    -   `process_video(file_path, model, videos_output_dir)`
+        
+        : Applies the segmentation model frame-by-frame to a video and saves the processed video to the
+        
+        `videos_output_dir`
+        
+        .
+
+----------
+
+### **Example Workflow**
+
+Let’s walk through an example:
+
+1.  **Input Directory (**
+    
+    `input_dir`
+    
+    ) contains:
+    -   `image1.jpg`
+        
+        (image)
+    -   `video1.mp4`
+        
+        (video)
+    -   `document.pdf`
+        
+        (unsupported file)
+2.  **Output Directory (**
+    
+    `output_dir`
+    
+    ) is initially empty.
+
+**Execution:**
+
+-   The function creates subdirectories for images and videos in
+    
+    `output_dir`
+    
+    (e.g.,
+    
+    `/output/images/`
+    
+    and
+    
+    `/output/videos/`
+    
+    ).
+-   The script processes
+    
+    `image1.jpg`
+    
+    using
+    
+    `process_image`
+    
+    and saves the result to
+    
+    `/output/images/`
+    
+    .
+-   It processes
+    
+    `video1.mp4`
+    
+    using
+    
+    `process_video`
+    
+    and saves the result to
+    
+    `/output/videos/`
+    
+    .
+-   It skips
+    
+    `document.pdf`
+    
+    and prints a message:
+    
+    `Skipping unsupported file: /data/document.pdf`
+    
+    .
+
+**Output:**
+
+-   Processed files (
+    
+    `image1.jpg`
+    
+    and
+    
+    `video1.mp4`
+    
+    ) are saved in their respective subdirectories in
+    
+    `output_dir`
+    
+    .
+-   The unsupported file (
+    
+    `document.pdf`
+    
+    ) is ignored.
+
+----------
+
+### **Error Handling Example**
+
+If an error occurs while processing
+
+`image1.jpg`
+
+(e.g., file is corrupted), the script logs an error like this:
+
+`Error processing file /data/image1.jpg: [error message]` 
+
+The script continues processing the remaining files (
+
+`video1.mp4`
+
+, etc.), ensuring robustness.
