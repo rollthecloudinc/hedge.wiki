@@ -553,12 +553,6 @@ def process_video(video_path, model, videos_output_dir):
             blob = cv2.dnn.blobFromImage(frame_resized, scalefactor=1.0/255, size=(512, 512), mean=(0, 0, 0), swapRB=True, crop=False)
             model.setInput(blob
 
-AI-generated content may be incorrect
-continue
-
-Certainly! Here's the continuation and completion of the video processing function and the rest of the workflow.
-Video Processing Function (Continued)
-
             # Perform segmentation
             output = model.forward().squeeze().argmax(axis=0)
             navigable_mask = (output == NAVIGABLE_CLASS_ID)
