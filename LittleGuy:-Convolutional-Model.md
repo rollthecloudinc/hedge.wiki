@@ -2170,3 +2170,39 @@ def process_image(image_path, model, images_output_dir):
         print(f"Error processing image {image_path}: {e}")
 
 ```
+
+## Directory Organization
+
+```python
+import os
+import cv2
+import numpy as np
+
+# Load the pre-trained segmentation model
+model = cv2.dnn.readNetFromTensorflow('deeplabv3.pb')
+
+# Define class ID for navigable areas
+
+AI-generated content may be incorrect
+continue
+Step 31 (Continued): Final Implementation Code Example
+
+Here's the continuation of the implementation example, tying together image and video processing for a large directory.
+Define Directories and Processing Functions
+
+# Input and Output directories
+input_directory = '/data/'         # Directory containing images/videos
+output_directory = '/output/'      # Directory where processed files will be saved
+
+# Define navigable class ID (replace with your model's class ID for "ground" or "safe navigation")
+NAVIGABLE_CLASS_ID = 0
+
+# Create organized output directories for images and videos
+def organize_output(output_dir):
+    images_output_dir = os.path.join(output_dir, "images")
+    videos_output_dir = os.path.join(output_dir, "videos")
+    os.makedirs(images_output_dir, exist_ok=True)
+    os.makedirs(videos_output_dir, exist_ok=True)
+    return images_output_dir, videos_output_dir
+
+```
