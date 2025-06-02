@@ -2182,13 +2182,7 @@ import numpy as np
 model = cv2.dnn.readNetFromTensorflow('deeplabv3.pb')
 
 # Define class ID for navigable areas
-
-AI-generated content may be incorrect
-continue
-Step 31 (Continued): Final Implementation Code Example
-
-Here's the continuation of the implementation example, tying together image and video processing for a large directory.
-Define Directories and Processing Functions
+# @todo: missing
 
 # Input and Output directories
 input_directory = '/data/'         # Directory containing images/videos
