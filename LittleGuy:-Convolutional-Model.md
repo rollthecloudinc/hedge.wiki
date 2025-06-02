@@ -2135,3 +2135,38 @@ The
 `process_video`
 
 function is a powerful tool for performing video segmentation tasks using pre-trained deep learning models. Its versatility makes it suitable for a wide range of applications, from autonomous driving to video editing and research. By implementing the suggested enhancements, you can further optimize its performance, usability, and output quality.
+
+## Process Image
+
+```python
+def process_image(image_path, model, images_output_dir):
+    try:
+        # Read the image
+        frame = cv2.imread(image_path)
+        if frame is None:
+            print(f"Could not read image: {image_path}")
+            return
+
+        # Resize and preprocess the image
+        frame_resized = cv2.resize(frame, (512, 512))
+        blob = cv2.dnn.blobFromImage(frame_resized, scalefactor=1.0/255, size=(512, 512), mean=(0, 0, 0), swapRB=True, crop=False)
+        model.setInput(blob)
+
+        # Perform segmentation
+        output = model.forward().squeeze().argmax(axis=0)
+        navigable_mask = (output == NAVIGABLE_CLASS_ID)
+
+        # Create navigable area visualization
+        navigable_area = np.zeros_like(frame_resized)
+        navigable_area[navigable_mask] = (0, 255, 0)  # Green for navigable areas
+        result = cv2.addWeighted(frame_resized, 0.7, navigable_area, 0.3, 0)
+
+        # Save the processed image
+        output_path = os.path.join(images_output_dir, os.path.basename(image_path))
+        cv2.imwrite(output_path, result)
+        print(f"Processed and saved image: {output_path}")
+
+    except Exception as e:
+        print(f"Error processing image {image_path}: {e}")
+
+```
