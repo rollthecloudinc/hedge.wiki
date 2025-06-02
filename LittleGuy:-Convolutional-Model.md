@@ -522,3 +522,63 @@ The script continues processing the remaining files (
 `video1.mp4`
 
 , etc.), ensuring robustness.
+
+## Video Processing Function
+
+```python
+def process_video(video_path, model, videos_output_dir):
+    try:
+        # Open the video file
+        cap = cv2.VideoCapture(video_path)
+        if not cap.isOpened():
+            print(f"Could not open video: {video_path}")
+            return
+
+        # Set up video writer for saving processed output
+        output_path = os.path.join(videos_output_dir, os.path.basename(video_path))
+        fourcc = cv2.VideoWriter_fourcc(*'mp4v')  # Codec for MP4 output
+        fps = int(cap.get(cv2.CAP_PROP_FPS))
+        frame_width = int(cap.get(cv2.CAP_PROP_FRAME_WIDTH))
+        frame_height = int(cap.get(cv2.CAP_PROP_FRAME_HEIGHT))
+        out = cv2.VideoWriter(output_path, fourcc, fps, (frame_width, frame_height))
+
+        # Process video frame by frame
+        while True:
+            ret, frame = cap.read()
+            if not ret:
+                break
+
+            # Resize and preprocess the frame
+            frame_resized = cv2.resize(frame, (512, 512))
+            blob = cv2.dnn.blobFromImage(frame_resized, scalefactor=1.0/255, size=(512, 512), mean=(0, 0, 0), swapRB=True, crop=False)
+            model.setInput(blob
+
+AI-generated content may be incorrect
+continue
+
+Certainly! Here's the continuation and completion of the video processing function and the rest of the workflow.
+Video Processing Function (Continued)
+
+            # Perform segmentation
+            output = model.forward().squeeze().argmax(axis=0)
+            navigable_mask = (output == NAVIGABLE_CLASS_ID)
+
+            # Create navigable area visualization
+            navigable_area = np.zeros_like(frame_resized)
+            navigable_area[navigable_mask] = (0, 255, 0)  # Green for navigable areas
+            result = cv2.addWeighted(frame_resized, 0.7, navigable_area, 0.3, 0)
+
+            # Resize the processed frame back to the original video dimensions
+            result_resized = cv2.resize(result, (frame_width, frame_height))
+
+            # Write the processed frame to the output video
+            out.write(result_resized)
+
+        # Release video resources
+        cap.release()
+        out.release()
+        print(f"Processed and saved video: {output_path}")
+
+    except Exception as e:
+        print(f"Error processing video {video_path}: {e}")
+```
