@@ -122,4 +122,32 @@ If you have questions about the
 
 `process_directory`
 
-function or any other part of the code, feel free to ask!
+## Directory Processing Function
+
+```python
+def process_directory(input_dir, output_dir, model):
+    # Organize output directories
+    images_output_dir, videos_output_dir = organize_output(output_dir)
+
+    # Iterate through files in the input directory
+    for file_name in os.listdir(input_dir):
+        file_path = os.path.join(input_dir, file_name)
+
+        try:
+            # Process images
+            if file_name.lower().endswith(('.jpg', '.png', '.jpeg')):
+                print(f"Processing image: {file_path}")
+                process_image(file_path, model, images_output_dir)
+
+            # Process videos
+            elif file_name.lower().endswith(('.mp4', '.avi', '.mov', '.mkv')):
+                print(f"Processing video: {file_path}")
+                process_video(file_path, model, videos_output_dir)
+
+            # Skip unsupported files
+            else:
+                print(f"Skipping unsupported file: {file_path}")
+
+        except Exception as e:
+            print(f"Error processing file {file_path}: {e}")
+```
