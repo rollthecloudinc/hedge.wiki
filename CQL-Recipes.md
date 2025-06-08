@@ -9,3 +9,13 @@ INSERT INTO "ClassifiedsDev".resources2 (user,type,resource,asset,op,created) VA
 ```
 
 NOTE: **resources2** is the proper table not resources.
+
+```go
+			Metadata: map[string]interface{}{
+				"user":     payload.User,
+				"type":     payload.Type,
+				"resource": payload.Resource,
+				"asset":    payload.Asset,
+				"op":       payload.Operation,
+			},
+```
