@@ -1,7 +1,3 @@
-Certainly! Below is a well-structured and comprehensive documentation for the provided `PlannerNode` ROS 2 node class. This documentation explains the purpose, configuration parameters, relevant topics, services, functionality, and callbacks of the class.
-
----
-
 # PlannerNode Documentation
 
 ## Overview
