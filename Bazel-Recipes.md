@@ -1,7 +1,11 @@
 # Fix ESBuild
 
-Must modify two things.
+https://github.com/rollthecloudinc/hedge/issues/211
 
+Must modify two things (files) in cache directory. The first error will be this line 402. The lasecond error will be replacing the last function in the errored file.
+
+
+npm_install.bzl:402
 ```
     generate_config_json = """{
         "exports_directories_only": %s,
@@ -30,6 +34,7 @@ Must modify two things.
     )
 ```
 
+helpers.bzl
 ```
 def write_jsconfig_file(ctx, path_alias_mappings):
     jsconfig = struct(
