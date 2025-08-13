@@ -17,3 +17,7 @@ docker ps
 ```
 docker rmi imageid
 ```
+
+```
+LOCAL_UID=$(id -u) LOCAL_GID=$(id -g) docker compose up
+```
