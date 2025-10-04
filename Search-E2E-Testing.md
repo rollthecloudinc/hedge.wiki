@@ -85,17 +85,23 @@ not: @todo
 }
 ```
 
-### Operations
+## Cases
 
 ### Match
 
+The Match condition is used when you need to perform full or partial text searching on a field. Unlike a simple equality check, Match looks for patterns within the string. You'd use this to see if a document's title or description contains a certain keyword, starts with a specific prefix, or adheres to a complex regular expression. For example, finding all ads where the title contains the word "Luxury" or starts with "2024".
+
 ### Filter
+
+The Filter condition is the workhorse for comparing a field's value against a static standard, primarily using relational operators. It is designed to work efficiently with numeric and temporal data by parsing the field value as a number. This is the condition you use for standard inequality checks like finding all items where the views count is > (greater than) 500 or the rating is <= (less than or equal to) 4.5.
 
 ### Term
 
+The Term condition is the simplest and most fundamental filter, used for exact-value matching and set membership checks. It treats all field values and comparison values as atomic strings, making it fast for lookup. You use Term to find documents where the status = "active" or where the category is in a list of values like ["vehicle", "sporting"]. Crucially, Term is also the condition that enables nested queries, as it checks if a local field value is in the set of results returned by an entirely separate subquery.
+
 ### Range
 
-You can use a range query on a numerical value or date to filter results.
+The Range condition provides a structured way to define boundaries for a continuous field, like price, date, or age. It allows you to specify a clear, flexible window using four distinct parameters: gte (greater than or equal to), gt (greater than), lte (less than or equal to), and lt (less than). You would use Range to find documents posted gte "2024-09-01" and lt "2024-10-01", defining a precise date window.
 
 ```json
 {
@@ -136,7 +142,7 @@ You can use a range query on a numerical value or date to filter results.
 
 ### Geo Distance
 
-Supports geo spacial search in the form of a document with a nested object containing lat lon or a field that is a string with a comma separating lat,lon.
+The GeoDistance condition is specialized for spatial filtering. It requires a reference point (a fixed latitude and longitude) and a search radius (the distance, e.g., "50km" or "10mi"). A document matches only if its geographical coordinates fall within that specified distance of the reference point. This is the tool for queries like, "Show me all ads within 5 miles of my current location."
 
 ```json
 {
