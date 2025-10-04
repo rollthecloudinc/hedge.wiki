@@ -14,6 +14,8 @@ The partition is specified using the composite field in a query. An Index needs 
 
 A union query combines results across multiple partitions into a single result set.
 
+The below query is a simple example that merely combines the same query 3 times. So 3 duplicate records are present in the result set.
+
 Query:
 ```json
 { "union":
