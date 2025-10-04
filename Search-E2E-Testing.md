@@ -166,6 +166,8 @@ A subquery can be used with a IN or NOT IN operation. You specify the result fie
 
 ## Aggregations
 
+You can use an optional group by field(s) with metrics to calculate per group and get buckets back with the aggregated statistical data.
+
 ```json
 {"query":
 {
