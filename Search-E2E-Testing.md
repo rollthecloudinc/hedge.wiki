@@ -140,6 +140,54 @@ The Range condition provides a structured way to define boundaries for a continu
 }
 ```
 
+### Missing
+
+Matches documents with the field missing.
+
+```json
+  {"query": {
+  "index": "classified-ad-location-category",
+	"composite": {
+		"location": "detroit",
+		"category": "Vehicle"
+	},
+    "bool": {
+      "all": [
+				{
+					"missing": {
+						"field": "reviews"
+					}
+				}
+			]
+    }
+	}
+}
+```
+
+### Exists
+
+Matches documents that have the field.
+
+```json
+  {"query": {
+  "index": "classified-ad-location-category",
+	"composite": {
+		"location": "detroit",
+		"category": "Vehicle"
+	},
+    "bool": {
+      "all": [
+				{
+					"exists": {
+						"field": "reviews"
+					}
+				}
+			]
+    }
+	}
+}
+```
+
 ### Geo Distance
 
 The GeoDistance condition is specialized for spatial filtering. It requires a reference point (a fixed latitude and longitude) and a search radius (the distance, e.g., "50km" or "10mi"). A document matches only if its geographical coordinates fall within that specified distance of the reference point. This is the tool for queries like, "Show me all ads within 5 miles of my current location."
