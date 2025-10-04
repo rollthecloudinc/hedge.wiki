@@ -1,0 +1,90 @@
+## Union Query
+
+A union query combines results across multiple partitions into a single result set.
+
+Query:
+```json
+{ "union":
+{"queries": [
+{
+  "index": "8c11a17b-94be-11f0-a161-1ea64a6f54e7",
+	"composite": {
+		"senderId": "cfcd0b3f-b18a-4d36-928f-108264b45986",
+		"recipientId": "d44be993-bbeb-453f-996b-a0ca72768679"
+	},
+  "bool": {
+    "one": [
+      {
+        "bool": {
+          "all": [
+            {
+              "term": {
+                "field": "id",
+                "value": "52214085-9531-11f0-8542-fe0add70a39d",
+                "modifiers": {
+                  "operation": 0
+                }
+              }
+            }
+          ]
+        }
+      }
+    ]
+  }
+},
+{
+  "index": "8c11a17b-94be-11f0-a161-1ea64a6f54e7",
+	"composite": {
+		"senderId": "cfcd0b3f-b18a-4d36-928f-108264b45986",
+		"recipientId": "d44be993-bbeb-453f-996b-a0ca72768679"
+	},
+  "bool": {
+    "one": [
+      {
+        "bool": {
+          "all": [
+            {
+              "term": {
+                "field": "id",
+                "value": "52214085-9531-11f0-8542-fe0add70a39d",
+                "modifiers": {
+                  "operation": 0
+                }
+              }
+            }
+          ]
+        }
+      }
+    ]
+  }
+},
+{
+  "index": "8c11a17b-94be-11f0-a161-1ea64a6f54e7",
+	"composite": {
+		"senderId": "cfcd0b3f-b18a-4d36-928f-108264b45986",
+		"recipientId": "d44be993-bbeb-453f-996b-a0ca72768679"
+	},
+  "bool": {
+    "one": [
+      {
+        "bool": {
+          "all": [
+            {
+              "term": {
+                "field": "id",
+                "value": "52214085-9531-11f0-8542-fe0add70a39d",
+                "modifiers": {
+                  "operation": 0
+                }
+              }
+            }
+          ]
+        }
+      }
+    ]
+  }
+}
+	]
+}
+}
+```
