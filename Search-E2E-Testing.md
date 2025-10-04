@@ -292,6 +292,85 @@ Query:
 }
 ```
 
+### Nested Queries
+
+Nested queries can be used to query against nested data like objects, and arrays. If the document has a match the resolution is true.
+
+```json
+  {"query": {
+  "index": "classified-ad-location-category",
+	"composite": {
+		"location": "detroit",
+		"category": "Vehicle"
+	},
+    "bool": {
+      "all": [
+				{
+					"nested": {
+						"path": "reviews",
+						"bool": {
+						  "all": [
+									{
+									"filter": {
+										"field": "reviewRating",
+										"value": "3",
+										"modifiers": {
+										"operation": 0
+									}
+									}
+								}
+							]
+					  }
+					}
+				}
+			]
+    }
+	}
+}
+```
+
+example response:
+```json
+[
+  {
+    "category": "Vehicle",
+    "coordinates": {
+      "lat": 42.3314,
+      "lon": -83.0458
+    },
+    "datePosted": "2024-09-01T10:00:00Z",
+    "description": "Excellent condition, always garaged. Must see!",
+    "id": "79378c64-a10a-11f0-b4bd-124dcbc6d096",
+    "isPromoted": true,
+    "location": "detroit",
+    "price": 35000,
+    "rating": 4.8,
+    "reviews": [
+      {
+        "feedback": "blah blah blah",
+        "reviewRating": 1
+      },
+      {
+        "feedback": "hello world",
+        "reviewRating": 3
+      },
+      {
+        "feedback": "ennie meenie miie moe",
+        "reviewRating": 2
+      }
+    ],
+    "seller": {
+      "isVerified": true,
+      "joinDate": "2022-01-15T00:00:00Z"
+    },
+    "status": "active",
+    "title": "2020 Ford Mustang GT - Low Miles",
+    "userId": "44e8b438-a061-70ca-faa7-3d3e93c015cb",
+    "views": 1200
+  }
+]
+```
+
 ## Subquery
 
 A subquery can be used with a IN or NOT IN operation. You specify the result fieldto use to match against the parent field.
