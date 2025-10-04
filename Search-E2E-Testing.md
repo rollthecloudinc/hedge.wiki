@@ -247,6 +247,30 @@ Example Response:
 ]
 ```
 
+### Templates
+
+A go template that evaluates to true or false can be used to provide your own custom script for matching documents. The context is the current document object.
+
+```json
+  {"query": {
+  "index": "classified-ad-location-category",
+	"composite": {
+		"location": "detroit",
+		"category": "Vehicle"
+	},
+    "bool": {
+      "all": [
+				{
+					"template": {
+						"code": "{{if gt .price 38000.00}}\\\"true\\\"{{end}}"
+					}
+				}
+			]
+    }
+	}
+}
+```
+
 ## Union Query
 
 A union query combines results across multiple partitions into a single result set.
