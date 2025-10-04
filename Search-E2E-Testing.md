@@ -163,3 +163,97 @@ A subquery can be used with a IN or NOT IN operation. You specify the result fie
 }
 }
 ```
+
+## Aggregations
+
+```json
+{"query":
+{
+  "index": "classified-ad-location-category",
+	"composite": {
+		"location": "detroit",
+		"category": "Vehicle"
+	},
+"aggs": {
+      "name": "status_breakdown",
+      "groupBy": ["status"], 
+      "metrics": [
+        {
+          "type": "avg",
+          "fields": {
+            "price": "averagePriceByStatus" 
+          }
+        }
+      ],
+      "aggs": { 
+        "name": "promotion_breakdown",
+        "groupBy": ["isPromoted"],
+        "metrics": [
+          {
+            "type": "sum",
+            "fields": {
+              "views": "totalViewsForPromotionType" 
+            }
+          },
+          {
+            "type": "max",
+            "fields": {
+              "price": "highestPricedItem"
+            }
+          }
+        ]
+      }}
+}
+}
+```
+
+Example Response
+```json
+{
+  "name": "status_breakdown",
+  "buckets": [
+    {
+      "key": "active",
+      "count": 2,
+      "metrics": {
+        "averagePriceByStatus": 20650
+      },
+      "buckets": [
+        {
+          "key": "true",
+          "count": 1,
+          "metrics": {
+            "highestPricedItem": 38500,
+            "totalViewsForPromotionType": 4500
+          }
+        },
+        {
+          "key": "false",
+          "count": 1,
+          "metrics": {
+            "highestPricedItem": 2800,
+            "totalViewsForPromotionType": 1200
+          }
+        }
+      ]
+    },
+    {
+      "key": "pending",
+      "count": 1,
+      "metrics": {
+        "averagePriceByStatus": 9500
+      },
+      "buckets": [
+        {
+          "key": "false",
+          "count": 1,
+          "metrics": {
+            "highestPricedItem": 9500,
+            "totalViewsForPromotionType": 3100
+          }
+        }
+      ]
+    }
+  ]
+}
+```
