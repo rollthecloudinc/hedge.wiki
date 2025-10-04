@@ -6,7 +6,9 @@ Limitation: Limited to indexes under same owner.
 
 ## Partitions
 
-The partition is specified using the composite field in a query.
+The partition is specified using the composite field in a query. An Index needs to be set-up before search can be used.
+
+@todo: Setting up an index
 
 ## Union Query
 
