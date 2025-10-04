@@ -589,3 +589,90 @@ example response:
   ]
 }
 ```
+
+### TopHits
+
+Bucket the top hits of the aggregation.
+
+```json
+{
+  "query": {
+  "index": "classified-ad-location-category",
+	"composite": {
+		"location": "detroit",
+		"category": "Vehicle"
+	},
+    "bool": {
+      "all": []
+    },
+    "aggs": {
+      "name": "ads_by_status",
+      "groupBy": ["status"],
+      "metrics": [
+        {
+          "type": "count",
+          "fields": {
+            "title": "ad_count"
+          }
+        }
+      ],
+      "topHits": {
+        "size": 2,
+        "sort": [
+          {
+            "field": "views",
+            "order": "desc"
+          },
+          {
+            "field": "price",
+            "order": "asc"
+          }
+        ],
+        "source": ["title", "price", "views"]
+      }
+    }
+  }
+}
+```
+
+response example:
+```json
+{
+  "name": "ads_by_status",
+  "buckets": [
+    {
+      "key": "active",
+      "count": 2,
+      "metrics": {
+        "ad_count": 0
+      },
+      "topHits": [
+        {
+          "price": 38500,
+          "title": "2024 Ford Bronco Sport",
+          "views": 4500
+        },
+        {
+          "price": 2800,
+          "title": "1998 Ford F-150 Pickup",
+          "views": 1200
+        }
+      ]
+    },
+    {
+      "key": "pending",
+      "count": 1,
+      "metrics": {
+        "ad_count": 0
+      },
+      "topHits": [
+        {
+          "price": 9500,
+          "title": "2015 Chevy Malibu LT",
+          "views": 3100
+        }
+      ]
+    }
+  ]
+}
+```
