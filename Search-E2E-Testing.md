@@ -12,6 +12,16 @@ The partition is specified using the composite field in a query. An Index needs 
 
 ## Query
 
+### Conditions
+
+### Operations
+
+### Match
+
+### Filter
+
+### Term
+
 ### Range
 
 You can use a range query on a numerical value or date to filter results.
