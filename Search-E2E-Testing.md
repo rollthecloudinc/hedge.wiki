@@ -10,6 +10,47 @@ The partition is specified using the composite field in a query. An Index needs 
 
 @todo: Setting up an index
 
+## Range
+
+You can use a range query on a numerical value or date to filter results.
+
+```json
+{
+  "query": {
+  "index": "classified-ad-location-category",
+	"composite": {
+		"location": "detroit",
+		"category": "Vehicle"
+	},
+    "bool": {
+      "all": [
+        {
+          "range": {
+            "field": "price",
+            "from": "0",
+            "to": "50000.00"
+          }
+        },
+	        {
+          "range": {
+            "field": "datePosted",
+            "from": "2025-09-01",
+            "to": "2025-10-31"
+          }
+        }
+      ]
+    },
+    "source": ["id", "title", "price", "datePosted"],
+    "sort": [
+      { "field": "price", "order": "asc" },
+      { "field": "postDate", "order": "asc" }
+    ],
+    "limit": 10,
+    "offset": 0
+  }
+}
+```
+
 ## Union Query
 
 A union query combines results across multiple partitions into a single result set.
