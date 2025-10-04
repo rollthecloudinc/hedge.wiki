@@ -51,6 +51,37 @@ You can use a range query on a numerical value or date to filter results.
 }
 ```
 
+## Geo Distance
+
+Supports geo spacial search in the form of a document with a nested object containing lat lon or a field that is a string with a comma separating lat,lon.
+
+```json
+{
+  "query": {
+  "index": "classified-ad-location-category",
+	"composite": {
+		"location": "detroit",
+		"category": "vehicle"
+	},
+    "limit": 10,
+    "offset": 0,
+    "bool": {
+      "all": [
+        {
+          "geoDistance": {
+            "field": "coordinates",
+            "lat": 42.3314,
+            "lon": -83.0458,
+            "distance": 1,
+            "unit": "km"
+          }
+        }
+      ]
+    }
+  }
+}
+```
+
 ## Union Query
 
 A union query combines results across multiple partitions into a single result set.
