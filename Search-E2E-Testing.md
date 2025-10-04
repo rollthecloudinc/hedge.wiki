@@ -20,28 +20,23 @@ Your system uses a Boolean structure (Bool) containing an array of Cases (All, O
 
 Here is the documentation for the core condition types and the logic that encapsulates them:
 
-Query Condition Documentation
+Boolean Structure
 
-Your search system evaluates documents against a set of rules defined in the Bool structure. A document matches the query if the top-level Bool evaluates to true.
+All queries will have a top level bool case. The structure starts with bools and ends with bools.
 
-1. Boolean Structure (Bool)
+Conditions
 
-The Bool object is the container for all logic. It allows you to combine multiple conditions using standard boolean operators.
-Field	Type	Description
-All	[]Case	All conditions in this array must be true for the Bool to be true (AND logic).
-One	[]Case	At least one condition in this array must be true for the Bool to be true (OR logic).
-None	[]Case	All conditions in this array must be false for the Bool to be true (NOR logic).
-Not	*Bool	Negates the result of the contained Bool object (NOT logic).
+The conditions present to mix and match anyway you so choose are.
 
-2. Condition Types (Case)
+* all
+* one
+* none
+* not
 
-The Case object is an interface that allows defining a specific rule using a Field and an Operator (Op). It must contain exactly one of the following condition types:
-Condition Type	Description
-Term	A simple field-value comparison using string equality or set membership.
-Filter	A comparison using various operators like >, <, !=, or set inclusion/exclusion.
-Match	A full-text comparison using string searching (e.g., prefix, contains).
-Range	Checks if a numeric or date field falls within specified bounds.
-GeoDistance	Checks if a document's geographic coordinates are within a specified distance of a reference point.
+All: All conditions in this array must be true for the Bool to be true (AND logic).
+One: At least one condition in this array must be true for the Bool to be true (OR logic).
+None: All conditions in this array must be false for the Bool to be true (NOR logic).
+not: @todo
 
 ### Operations
 
