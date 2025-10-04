@@ -461,3 +461,57 @@ example response:
   ]
 }
 ```
+
+### Date Histogram
+
+Supports building a date histogram.
+
+```json
+{
+  "query": {
+  "index": "classified-ad-location-category",
+	"composite": {
+		"location": "detroit",
+		"category": "Vehicle"
+	},
+    "aggs": {
+      "name": "monthly_activity",
+      "dateHistogram": {
+        "field": "datePosted",
+        "interval": "month"
+      },
+      "metrics": [
+        {
+          "type": "avg",
+          "fields": {
+            "price": "average_monthly_price"
+          }
+        }
+      ]
+    }
+  }
+}
+```
+
+example response:
+```json
+{
+  "name": "monthly_activity",
+  "buckets": [
+    {
+      "key": "2025-09",
+      "count": 2,
+      "metrics": {
+        "average_monthly_price": 24000
+      }
+    },
+    {
+      "key": "2025-10",
+      "count": 1,
+      "metrics": {
+        "average_monthly_price": 2800
+      }
+    }
+  ]
+}
+```
