@@ -12,17 +12,19 @@ The partition is specified using the composite field in a query. An Index needs 
 
 ## Query
 
-### Conditions
-
-I can certainly provide documentation for the conditions used within your search query structure.
-
-Your system uses a Boolean structure (Bool) containing an array of Cases (All, One, None), where each Case holds one or more Conditions (Term, Filter, Match, Range, GeoDistance).
-
-Here is the documentation for the core condition types and the logic that encapsulates them:
-
-Boolean Structure
+### Boolean Structure
 
 All queries will have a top level bool case. The structure starts with bools and ends with bools.
+
+```json
+{
+   "query": {
+      "bool": {
+         "all": [...]
+      }
+   }
+}
+```
 
 Conditions
 
@@ -34,9 +36,54 @@ The conditions present to mix and match anyway you so choose are.
 * not
 
 All: All conditions in this array must be true for the Bool to be true (AND logic).
+
+
+```json
+{
+   "query": {
+      "bool": {
+         "all": [...]
+      }
+   }
+}
+```
+
 One: At least one condition in this array must be true for the Bool to be true (OR logic).
+
+
+```json
+{
+   "query": {
+      "bool": {
+         "one": [...]
+      }
+   }
+}
+```
+
 None: All conditions in this array must be false for the Bool to be true (NOR logic).
+
+```json
+{
+   "query": {
+      "bool": {
+         "none": [...]
+      }
+   }
+}
+```
+
 not: @todo
+
+```json
+{
+   "query": {
+      "bool": {
+         "not": [...]
+      }
+   }
+}
+```
 
 ### Operations
 
