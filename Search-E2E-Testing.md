@@ -515,3 +515,65 @@ example response:
   ]
 }
 ```
+
+### Cardinality
+
+Provides cardinality metric along with a host of other metrics like mean, median, mode, max, sum, standard deviation, etc.
+
+Note: group by is not required using top level grouping.
+
+```json
+{
+  "query": {
+  "index": "classified-ad-location-category",
+	"composite": {
+		"location": "detroit",
+		"category": "Vehicle"
+	},
+    "bool": {
+      "all": []
+    },
+    "aggs": {
+      "name": "global_metrics",
+      "metrics": [
+        {
+          "type": "cardinality",
+          "fields": {
+            "status": "distinct_statuses"
+          }
+        },
+        {
+          "type": "cardinality",
+          "fields": {
+            "location": "distinct_locations"
+          }
+        },
+        {
+          "type": "sum",
+          "fields": {
+            "views": "total_views"
+          }
+        }
+      ]
+    }
+  }
+}
+```
+
+example response:
+```json
+{
+  "name": "global_metrics",
+  "buckets": [
+    {
+      "key": "",
+      "count": 3,
+      "metrics": {
+        "distinct_locations": 1,
+        "distinct_statuses": 2,
+        "total_views": 8800
+      }
+    }
+  ]
+}
+```
