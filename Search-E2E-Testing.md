@@ -259,3 +259,105 @@ Example Response
   ]
 }
 ```
+
+### Range Buckets
+
+You can define your buckets using ranges and have the data distributed between each bucket depending on which range it falls into.
+
+```json
+{
+  "query": {
+  "index": "classified-ad-location-category",
+	"composite": {
+		"location": "detroit",
+		"category": "Vehicle"
+	},
+    "aggs": {
+      "name": "ProductAnalyticsByCategory",
+      "groupBy": ["category"],
+      "metrics": [
+        {
+          "type": "sum",
+          "fields": { "price": "totalSales" }
+        },
+        {
+          "type": "avg",
+          "fields": { "price": "averagePrice" }
+        },
+        {
+          "type": "median",
+          "fields": { "price": "priceMedian" }
+        },
+        {
+          "type": "percentile",
+          "percentile": 90.0,
+          "fields": { "price": "priceP90" }
+        },
+        {
+          "type": "std_dev",
+          "fields": { "price": "priceStdDev" }
+        }
+      ],
+      "aggs": {
+        "name": "PriceDistribution",
+        "rangeBuckets": {
+          "price": [
+            { "key": "lowCost", "from": 0.0, "to": 50.0 },
+            { "key": "midRange", "from": 50.0, "to": 200.0 },
+            { "key": "highEnd", "from": 200.0, "to": 10000.0 }
+          ]
+        },
+        "metrics": [
+          {
+            "type": "count",
+            "fields": { "id": "itemCount" }
+          }
+        ]
+      }
+    }
+  }
+}
+```
+
+example response:
+```json
+{
+  "name": "ProductAnalyticsByCategory",
+  "buckets": [
+    {
+      "key": "Vehicle",
+      "count": 3,
+      "metrics": {
+        "averagePrice": 16933.333333333332,
+        "priceMedian": 9500,
+        "priceP90": 32700,
+        "priceStdDev": 18975.334867488724,
+        "totalSales": 50800
+      },
+      "buckets": [
+        {
+          "key": "lowCost",
+          "count": 0,
+          "metrics": {
+            "itemCount": 0
+          }
+        },
+        {
+          "key": "midRange",
+          "count": 0,
+          "metrics": {
+            "itemCount": 0
+          }
+        },
+        {
+          "key": "highEnd",
+          "count": 2,
+          "metrics": {
+            "itemCount": 0
+          }
+        }
+      ]
+    }
+  ]
+}
+```
