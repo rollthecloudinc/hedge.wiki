@@ -1,3 +1,13 @@
+## Indexes
+
+The index is specified by using the index field in a query
+
+Limitation: Limited to indexes under same owner.
+
+## Partitions
+
+The partition is specified using the composite field in a query.
+
 ## Union Query
 
 A union query combines results across multiple partitions into a single result set.
