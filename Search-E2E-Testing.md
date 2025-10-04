@@ -10,7 +10,9 @@ The partition is specified using the composite field in a query. An Index needs 
 
 @todo: Setting up an index
 
-## Range
+## Query
+
+### Range
 
 You can use a range query on a numerical value or date to filter results.
 
@@ -51,7 +53,7 @@ You can use a range query on a numerical value or date to filter results.
 }
 ```
 
-## Geo Distance
+### Geo Distance
 
 Supports geo spacial search in the form of a document with a nested object containing lat lon or a field that is a string with a comma separating lat,lon.
 
