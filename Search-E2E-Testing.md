@@ -307,6 +307,12 @@ A go template that evaluates to true or false can be used to provide your own cu
 
 *** Factor
 
+This function uses the document's views count to multiply the base relevance score, prioritizing more popular listings. We use log to prevent extremely high view counts from completely dominating the ranking.
+
+Rule
+* Factor: Multiply the base score by the natural logarithm of views.
+* Effect: A document with 1,200 views gets a factor of ln(1200)≈7.09.
+
 ```json
 {
   "query": {
@@ -337,6 +343,56 @@ A go template that evaluates to true or false can be used to provide your own cu
 
 *** Decay
 
+That's an excellent idea. Since your data set has rich fields like views, datePosted, price, and a nested seller.isVerified status, we can create very powerful scoring functions.
+
+Here are three example JSON requests showing how to use scoreModifiers for Factor (based on views), Decay (based on datePosted), and Boolean Factor (based on seller.isVerified).
+
+In all examples, we assume the base search (bool part) matched, giving a starting score of 1.0 (or whatever your EvaluateMatch returns).
+
+1. Factor Score Example (Based on views) 📈
+
+This function uses the document's views count to multiply the base relevance score, prioritizing more popular listings. We use log to prevent extremely high view counts from completely dominating the ranking.
+
+Rule
+
+    Factor: Multiply the base score by the natural logarithm of views.
+
+    Effect: A document with 1,200 views gets a factor of ln(1200)≈7.09.
+
+JSON Request
+
+JSON
+
+{
+  "query": {
+    "index": "listing_index",
+    "bool": { 
+      "all": [
+        { "match": { "field": "title", "value": "Mustang GT" } }
+      ]
+    },
+    "scoreModifiers": {
+      "combine": "multiply",
+      "functions": [
+        {
+          "type": "factor",
+          "field": "views",
+          "code": "log(.views | toFloat64)",
+          "weight": 1.0
+        }
+      ]
+    }
+  }
+}
+
+*** Decay
+
+This function applies a decay to the score based on age, ensuring the "2020 Ford Mustang GT" (posted 2024-09-01) ranks lower than a similar new listing. We use the time difference in hours for decay.
+
+Rule
+* Decay: Documents older than 720 hours (30 days) get a strongly reduced score.
+* Factor: The score is multiplied by a factor between 0.0 and 1.0.
+
 ```json
 {
   "query": {
@@ -366,6 +422,12 @@ A go template that evaluates to true or false can be used to provide your own cu
 ```
 
 *** Boolean
+
+This function adds a fixed bonus score if a specific condition is met, regardless of the base relevance score. This is often used for trusted sellers or promoted listings.
+
+Rule
+* Bonus: Add 0.5 to the base score if the seller is verified.
+* Effect: Uses a simple conditional statement to output 0.5 or 0.0.
 
 ```json
 {
