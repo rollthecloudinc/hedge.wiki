@@ -181,6 +181,39 @@ not: @todo
 
 The Match condition is used when you need to perform full or partial text searching on a field. Unlike a simple equality check, Match looks for patterns within the string. You'd use this to see if a document's title or description contains a certain keyword, starts with a specific prefix, or adheres to a complex regular expression. For example, finding all ads where the title contains the word "Luxury" or starts with "2024".
 
+Advanced Text Analysis Pipeline used to preprocess both user search queries and document content to improve relevance and search recall.
+
+Here is a breakdown of its key features and processing steps:
+
+1. The Analysis Pipeline (Analyze function)
+
+The core function, Analyze, orchestrates a five-step process to transform raw text into a list of normalized, meaningful word stems (tokens):
+
+    Normalization (normalizeText): Removes possessive markers ('s, ') and converts hyphens (-) into spaces to ensure compound words are treated as separate tokens.
+
+    Tokenization (simpleTokenizer): Splits the cleaned text into individual words, using any sequence of non-word characters (including punctuation) as a delimiter.
+
+    Filtering (Lowercase & Stopwords): Converts all tokens to lowercase and removes common, low-value words defined in the englishStopwords list (e.g., "the," "a," "is").
+
+    Stemming (stemTokens): The core process that reduces words to their root or base form.
+
+    Cleanup (filterShortAndNumericTokens): Removes any resulting tokens that are one character long or consist purely of numbers, preventing accidental matching on artifacts of the analysis process.
+
+2. Advanced Stemmer (advancedRuleStem)
+
+The stemmer implements a sophisticated rule-based approach, similar to the Porter stemming algorithm, to accurately find word roots:
+
+    Vowel-Consonant Context: It uses helper functions (isVowel, hasVowel) to ensure suffixes are only removed if a vowel remains in the resulting word stem. This prevents errors like reducing "bed" to "b."
+
+    Tense and Plural Removal (Step 1): Handles common English rules for plurals (-s, -ies, -sses) and tenses (-ed, -ing).
+
+    Double Consonant Handling: Normalizes words after tense removal (e.g., turns hopp into hop).
+
+    Complex Suffixes (Steps 2 & 3): Targets and removes longer grammatical suffixes (e.g., -ational, -tional, -alize, -able, -ence) to further unify related words.
+
+In summary, this file ensures that a search query like "relational database performance" correctly matches a document containing phrases like "related database operations" by consistently reducing all those complex words to their shared linguistic roots.
+
+
 ### Filter
 
 The Filter condition is the workhorse for comparing a field's value against a static standard, primarily using relational operators. It is designed to work efficiently with numeric and temporal data by parsing the field value as a number. This is the condition you use for standard inequality checks like finding all items where the views count is > (greater than) 500 or the rating is <= (less than or equal to) 4.5.
