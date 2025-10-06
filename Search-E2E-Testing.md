@@ -271,6 +271,130 @@ A go template that evaluates to true or false can be used to provide your own cu
 }
 ```
 
+## Relevancy Ranking
+
+### Boosting
+
+```json
+{
+  "query": {
+  "index": "classified-ad-location-category",
+	"composite": {
+		"location": "detroit",
+		"category": "Vehicle"
+	},
+    "bool": {
+      "one": [
+        {
+          "match": {
+            "field": "description",
+            "value": "mils",
+            "fuzziness": 1
+          }
+				},{
+          "match": {
+            "field": "title",
+            "value": "Pickup",
+						"fuzziness": 1,
+						"boost": 2
+          }
+        }
+      ]
+    }
+  }
+}
+```
+
+*** Factor
+
+```json
+{
+  "query": {
+  "index": "classified-ad-location-category",
+	"composite": {
+		"location": "detroit",
+		"category": "vehicle"
+	},
+    "bool": { 
+      "one": [
+        { "match": { "field": "title", "value": "Mustang GT" } }
+      ]
+    },
+    "scoreModifiers": {
+      "combine": "multiply",
+      "functions": [
+        {
+          "type": "factor",
+          "field": "views",
+          "code": "{{ .views | toFloat64 | log }}",
+          "weight": 1.0
+        }
+      ]
+    }
+  }
+}
+```
+
+*** Decay
+
+```json
+{
+  "query": {
+  "index": "classified-ad-location-category",
+	"composite": {
+		"location": "detroit",
+		"category": "vehicle"
+	},
+    "bool": { 
+      "all": [
+        { "match": { "field": "title", "value": "Mustang GT" } }
+      ]
+    },
+    "scoreModifiers": {
+      "combine": "multiply",
+      "functions": [
+        {
+          "type": "decay",
+          "field": "datePosted",
+          "weight": 1.0,
+          "code": "{{ div 1.0 (add 1.0 (div (now.Sub (.datePosted | toTime)).Hours 1440.0)) }}"
+        }
+      ]
+    }
+  }
+}
+```
+
+*** Boolean
+
+```json
+{
+  "query": {
+  "index": "classified-ad-location-category",
+	"composite": {
+		"location": "detroit",
+		"category": "vehicle"
+	},
+    "bool": { 
+      "all": [
+        { "match": { "field": "title", "value": "Mustang GT" } }
+      ]
+    },
+    "scoreModifiers": {
+      "combine": "sum",
+      "functions": [
+        {
+          "type": "factor",
+          "field": "seller.isVerified",
+          "weight": 1.0,
+          "code": "{{if .seller.isVerified}}0.5{{else}}0.0{{end}}"
+        }
+      ]
+    }
+  }
+}
+```
+
 ## Union Query
 
 A union query combines results across multiple partitions into a single result set.
