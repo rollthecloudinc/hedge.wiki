@@ -1,3 +1,93 @@
+Core Query Structure (The Query Object)
+
+The Query struct is the foundation, supporting:
+
+    Boolean Logic (Bool): Implements recursive All (AND), One (OR), None (NOT OR), and Not (Negation) to construct complex query trees.
+
+    Indexing and Recursion: It includes Index (target data store), ResultField (for projecting values in a subquery), and can be used recursively within Term, Filter, or Match conditions via the SubQuery field.
+
+    Result Control: Fields like Sort, Limit, Offset, and Source allow for sorting, paging, and field projection (selecting a subset of fields to return).
+
+Condition Types and Evaluation
+
+The system offers a variety of ways to filter documents, all wrapped by the Case struct.
+
+1. Simple Conditions (Term, Filter)
+
+    Term / Filter: Used for exact or simple field-value matching. They embed a Modifiers struct to specify the Operation (e.g., Equal, NotEqual, Contains, GreaterThan).
+
+    EvaluateBool: This function handles the actual comparison logic, automatically attempting to parse values as dates/times, numbers, or treating them as strings for standard operations, and also supporting set operations (In/NotIn).
+
+2. Full-Text Search (Match)
+
+    Match: Used for text-based queries, supporting standard operations via Modifiers, but primarily designed for fuzzy matching.
+
+    Fuzziness: A new field that defines the maximum allowed Levenshtein distance (edit distance) for a term to be considered a match.
+
+    EvaluateMatch: Implements the fuzzy logic by tokenizing the document text and calculating the LevenshteinDistance for each token against the condition value.
+
+3. Range and Geo-spatial Queries
+
+    Range: Supports queries on numeric or date fields between an inclusive From and an exclusive To value.
+
+    GeoDistance: A powerful new feature for radial searches.
+
+        It defines a center point (Latitude, Longitude) and a Distance with a specified Unit ("km" or "mi").
+
+        EvaluateGeoDistance uses the Haversine formula to calculate the great-circle distance between the query center and a document's location, supporting both nested object ({"lat": N, "lon": N}) and comma-separated string ("N,N") coordinate formats.
+
+4. Advanced/Meta Conditions
+
+    NestedDoc: Filters individual objects within an array field (Path), applying the full Boolean logic (Bool) to each sub-object.
+
+    Exists / Missing: Simple filters to check for the presence or absence of a specific field.
+
+    Template: A highly flexible condition that executes a Go template string (Code) against the document data. The document matches only if the template executes and returns the exact string "true".
+
+        The EvaluateTemplate function includes a robust fix to clean up potential escaping/quoting artifacts from the template execution before comparison.
+
+Aggregation and Metrics
+
+The system supports complex data analysis via the Aggregation struct.
+
+    Grouping (GroupBy): Supports sequential multi-field grouping.
+
+    Metrics (MetricRequest): Allows calculation of various statistics (e.g., "sum", "avg", "median", "std_dev") across multiple fields.
+
+    Date Bucketing (DateHistogram): Groups results based on a date field using specified Intervals (e.g., "day", "month").
+
+    Numeric Bucketing (RangeBuckets): Creates custom numeric bins (histograms) for a field using defined From and To values.
+
+    Top Documents (TopHits): Allows retrieving a small, sorted list of documents (Size, Sort, Source) within an aggregation bucket, showing the "top" results for that group.
+
+    Recursion: Aggs allows for nested aggregations to create hierarchical groupings.
+
+3. Comprehensive Aggregation Logic (ExecuteAggregation)
+
+The recursive aggregation function is significantly enhanced to support structured grouping methods beyond simple field values.
+
+    Range Buckets: Groups documents based on numeric ranges (RangeBuckets defined in the query), allowing the creation of a frequency histogram.
+
+    Date Histogram: Groups documents based on a date field (DateHistogram) into time buckets like "year," "month," "day," or "hour," automatically formatting the date strings to create chronological keys.
+
+    Top-Level Metrics: If no grouping is defined, the entire document set is treated as a single anonymous group to calculate global metrics.
+
+    processGroup: A new internal function that cleanly handles metric calculation, top hits extraction, and nested aggregation recursion for a single group.
+
+4. Top Hits Processing
+
+The processGroup function now implements the logic for TopHits, which are documents that are projected, sorted, and limited within each aggregation bucket:
+
+    Sorting: ApplySort is used to sort the documents based on the TopHits.Sort definition.
+
+    Paging: ApplyPaging is used with a zero offset to limit the results to TopHits.Size.
+
+    Projection: ProjectFields is used to return only the requested fields (TopHits.Source).
+
+Conclusion
+
+This Go package provides a sophisticated, self-contained search engine query model, defining a clear contract for structured, full-text, geospatial, and analytical operations without relying on an external library's types. The implementation shows a focus on data type handling (dates, numbers, strings) and robust logic (Boolean, fuzzy, geographic).
+
 ## Indexes
 
 The index is specified by using the index field in a query
