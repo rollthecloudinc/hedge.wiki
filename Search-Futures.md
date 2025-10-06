@@ -63,3 +63,102 @@ Given the GitHub-backed nature of your system, explicit access controls are esse
 A. Document-Level Security (DLS) 🔒
 
     Per-Document Filtering: Integrate a policy layer that uses the authenticated user's GitHub permissions or assigned roles to automatically filter the allDocuments array before scoring and sorting. This ensures users only ever see content they are authorized to access, even if the query logic matches the document.
+
+----------------------------------
+
+That's a great direction! To make your Vertigo Search & Analytics Engine a powerhouse for data discovery, you should focus on two key areas: Nested Aggregation (for complex documents) and Metric Depth (for sophisticated statistical analysis).
+
+Here's how you can enhance your aggregation system:
+
+1. Nested Aggregation 📦
+
+Currently, your aggregation likely works well on top-level fields. Nested Aggregation allows you to perform Bucketing and Metric calculations on fields within nested arrays (arrays of objects) inside your documents. This is essential for documents that adhere to a rich, complex structure, like a product catalog with multiple inventory items.
+
+A. New Aggregation Type: Nested
+
+Introduce a new Type to your Aggregation structure, perhaps called "nested", which requires a Path to the array field and an inner Aggregation definition.
+
+Conceptual Request Body Snippet:
+JSON
+
+{
+  "aggs": {
+    "colors_and_sizes": {
+      "type": "nested",
+      "path": "variants", // The array of objects (e.g., product inventory)
+      "aggs": {
+        "color_buckets": {
+          "type": "groupby", 
+          "field": "variants.color" // Aggregate on a field inside the array
+        }
+      }
+    }
+  }
+}
+
+B. Implementation Logic in ExecuteAggregation
+
+The core function ExecuteAggregation would need to be modified:
+
+    Detection: If the aggregation Type is "nested", iterate through every document.
+
+    Unnesting: For each document, iterate through the array specified by Path (e.g., the variants array).
+
+    Virtual Documents: Treat each object within the array (variants[0], variants[1], etc.) as a virtual document.
+
+    Recursive Call: Pass the collection of these virtual documents to a recursive call of ExecuteAggregation using the inner aggregation definition (color_buckets).
+
+    Result Mapping: The final buckets produced by the inner aggregation are returned as the result of the outer colors_and_sizes aggregation.
+
+2. Advanced Metric Depth (Pipeline Aggregations) 📊
+
+Beyond simple counts and sums, professional analytics platforms provide pipeline metrics—calculations based on the results of other aggregations.
+
+A. Implement New Metric Types
+
+You should expand your ExecuteMetric function to include:
+
+    Percentiles: Calculate the Pth percentile for a numeric field (e.g., "What is the 95th percentile price for blue shirts?"). This provides insight into the distribution of data beyond the median.
+
+        Metric: Percentile (requires a Field and a PercentileValue float).
+
+    Cardinality: Calculate the number of unique values for a non-numeric field (e.g., "How many unique color names exist in this dataset?"). This is a high-performance substitute for a full GroupBy count when only uniqueness is required.
+
+        Metric: Cardinality (requires a Field).
+
+B. Introduce Bucket Script (Pipeline Metric) 🧪
+
+This is the most powerful addition: a new metric that calculates a value based on the results of previously calculated metrics within the same bucket.
+
+    Goal: Allow users to define a calculation using a small expression (like a Go template function or simple arithmetic string) over metric values.
+
+    Example: Calculate the "conversion rate" in a bucket using the metric results: (metric["sales_sum"] / metric["views_count"]).
+
+    Metric: BucketScript
+
+        Definition: Requires a BucketsPath (mapping metric names to variables) and an Script string (the formula).
+
+Conceptual Aggregation Request (Combining Metrics):
+JSON
+
+{
+  "aggs": {
+    "daily_stats": {
+      "type": "date_histogram",
+      "field": "date",
+      "interval": "day",
+      "metrics": [
+        {"name": "sales_sum", "type": "sum", "field": "revenue"},
+        {"name": "views_count", "type": "sum", "field": "page_views"},
+        // Pipeline Metric using the two metrics above
+        {"name": "conversion_rate", 
+         "type": "bucket_script",
+         "script": "params.sales / params.views",
+         "buckets_path": {"sales": "sales_sum", "views": "views_count"} 
+        }
+      ]
+    }
+  }
+}
+
+This requires that the ExecuteAggregation function first computes all simple metrics (sum, avg) and then iterates a second time over the results to compute any bucket_script metrics.
