@@ -1285,3 +1285,66 @@ response example:
   ]
 }
 ```
+
+### Nested
+
+Aggregate against documents nested in sub arrays.
+
+```json
+{
+  "query": {
+  "index": "classified-ad-location-category",
+	"composite": {
+		"location": "detroit",
+		"category": "vehicle"
+	},
+    "aggs": {
+			  "name": "reviews",
+        "path": "reviews", 
+        "subAggs": {
+          "ratings_breakdown": {
+            "groupBy": ["reviewRating"],
+            "metrics": [
+              {
+                "name": "total_reviews",
+                "type": "count",
+                "field": "reviewRating"
+              }
+            ],
+            "aggs": {
+              "top_reviews": {
+                "topHits": {
+                  "size": 1,
+                  "source": ["reviewRating", "feedback"]
+                }
+              }
+            }
+          }
+        }
+    }
+  }
+}
+```
+
+example response:
+```json
+{
+  "name": "reviews",
+  "buckets": [
+    {
+      "key": "ratings_breakdown",
+      "count": 2,
+      "buckets": [
+        {
+          "key": "5",
+          "count": 1
+        },
+        {
+          "key": "4",
+          "count": 1
+        }
+      ]
+    }
+  ]
+}
+```
