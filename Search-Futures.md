@@ -6,6 +6,43 @@ While you have the framework for Nested Aggregation (which flattens the array an
 
 This feature is particularly useful for fields like "reviews," where you want to group parent items (e.g., Cars) but display a key metric calculated from the inner items (e.g., the Average Review Rating for all reviews aggregated).
 
+```json
+"aggs": {
+    "name": "reviews_agg",
+    "path": "reviews",
+    "metrics": [
+        {"type": "avg", "field": "reviewRating"} // <--- NEW NESTED METRIC
+    ],
+    "subAggs": {
+        "rating_buckets": {
+            "groupBy": ["reviewRating"] // <--- SUB-AGGREGATION
+        }
+    }
+}
+```
+
+```json
+"aggregations": {
+    "reviews_agg": [
+        {
+            "key": "rating_buckets",
+            "doc_count": 120, // Total number of unnested reviews
+            "metrics": {
+                "avg_reviewRating": 6.85 // <-- METRIC ROLLED UP HERE
+            },
+            "buckets": [
+                {
+                    "key": "7",
+                    "doc_count": 50,
+                    // ... (sub-aggregation metrics)
+                },
+                // ...
+            ]
+        }
+    ]
+}
+```
+
 -----------------------------------------
 To make your Vertigo Search & Analytics Engine truly industry-competitive and even more powerful, you should focus on features that enhance real-time performance, query understanding, and relevance management.
 
