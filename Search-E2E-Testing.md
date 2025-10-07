@@ -1316,3 +1316,43 @@ example response:
   ]
 }
 ```
+
+### Scripted Metrics
+
+Write your own metrics scripts using go template syntax.
+
+```json
+{
+    "query": {
+  "index": "classified-ad-location-category",
+	"composite": {
+		"location": "detroit",
+		"category": "Vehicle"
+	},
+        "bool": {
+            "all": [
+                {
+                    "term": {
+                        "field": "status",
+                        "value": "active"
+                    }
+                }
+            ]
+        },
+        "aggs": {
+            "name": "Category_Weighted_Value",
+            "groupBy": ["category"],
+            "metrics": [
+                {
+                    "scripted": {
+                        "name": "avg_weighted_value",
+                        "reduceType": "avg",
+                        "initialValue": 0.0,
+                        "script": "{{ div (mul .price .rating) (sqrt .views) }}"
+                    }
+                }
+            ]
+        }
+    }
+}
+```
