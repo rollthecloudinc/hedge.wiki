@@ -370,6 +370,42 @@ Example Response:
 ]
 ```
 
+### GeoMultiPolygon
+
+Search within multiple geo polygons.
+
+```
+  {"query": {
+  "index": "classified-ad-location-category",
+	"composite": {
+		"location": "detroit",
+		"category": "vehicle"
+	},
+		"bool": {
+			"all": [
+    {"geoMultiPolygon": {
+        "field": "coordinates",
+        "polygons": [
+            [
+                { "lat": 40.730610, "lon": -73.935242 },
+                { "lat": 40.740610, "lon": -73.935242 },
+                { "lat": 40.740610, "lon": -73.925242 },
+                { "lat": 40.730610, "lon": -73.925242 }
+            ],
+            [
+                { "lat": 42.360081, "lon": -71.058884 },
+                { "lat": 42.370081, "lon": -71.058884 },
+                { "lat": 42.370081, "lon": -71.048884 },
+                { "lat": 42.360081, "lon": -71.048884 }
+            ]
+        ]
+    }
+		}]
+}
+}
+}
+```
+
 ### Templates
 
 A go template that evaluates to true or false can be used to provide your own custom script for matching documents. The context is the current document object.
