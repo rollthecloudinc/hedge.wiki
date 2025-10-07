@@ -1356,3 +1356,39 @@ Write your own metrics scripts using go template syntax.
     }
 }
 ```
+
+### Nested Metric Rollup
+
+```json
+{
+	"query": {
+  "index": "classified-ad-location-category",
+	"composite": {
+		"location": "detroit",
+		"category": "Vehicle"
+	},
+  "aggs": {
+		"groupby": ["category"],
+    "metrics": [
+      {"type": "avg", "path": "reviews", "fields": {"reviewRating": "avg_review_rating"}}
+    ]
+  }
+	}
+}
+```
+
+response example:
+```json
+{
+  "name": "",
+  "buckets": [
+    {
+      "key": "Vehicle",
+      "count": 4,
+      "metrics": {
+        "avg_review_rating": 2
+      }
+    }
+  ]
+}
+```
