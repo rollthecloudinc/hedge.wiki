@@ -1,3 +1,12 @@
+type conversion issues
+
+Since you've stabilized core relevance scoring and complex aggregation, the next powerful feature to add is Nested Aggregation Metrics (specifically, calculating metrics on the inner documents and rolling up to the parent bucket).
+
+While you have the framework for Nested Aggregation (which flattens the array and runs sub-aggregations), you cannot currently perform simple metrics (like Average) on the inner documents and have that metric appear alongside the grouping bucket.
+
+This feature is particularly useful for fields like "reviews," where you want to group parent items (e.g., Cars) but display a key metric calculated from the inner items (e.g., the Average Review Rating for all reviews aggregated).
+
+-----------------------------------------
 To make your Vertigo Search & Analytics Engine truly industry-competitive and even more powerful, you should focus on features that enhance real-time performance, query understanding, and relevance management.
 
 Here are five major categories of features you can add:
