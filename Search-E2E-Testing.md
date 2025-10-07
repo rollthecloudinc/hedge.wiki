@@ -434,6 +434,36 @@ Search within multiple geo polygons.
 }
 ```
 
+### GeoLine
+
+```json
+{
+	"query": {
+  "index": "classified-ad-location-category",
+	"composite": {
+		"location": "detroit",
+		"category": "vehicle"
+	},
+	  "bool": {
+	    "all": [
+	{
+    "geoLine": {
+        "field": "coordinates",
+        "line": [
+            { "lat": 37.7749, "lon": -122.4194 },
+            { "lat": 36.7783, "lon": -119.4179 },
+            { "lat": 34.0522, "lon": -118.2437 }
+        ],
+        "distance": 50.0,
+        "unit": "km"
+    }
+}
+	    ]
+    }
+  }
+}
+```
+
 ### Templates
 
 A go template that evaluates to true or false can be used to provide your own custom script for matching documents. The context is the current document object.
