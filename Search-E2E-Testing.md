@@ -370,6 +370,34 @@ Example Response:
 ]
 ```
 
+### GeoPolygon
+
+```
+  {"query": {
+  "index": "classified-ad-location-category",
+	"composite": {
+		"location": "detroit",
+		"category": "vehicle"
+	},
+		"bool": {
+			"all": [
+    {"geoPolygon": {
+        "field": "coordinates",
+        "polygon":
+            [
+                { "lat": 40.730610, "lon": -73.935242 },
+                { "lat": 40.740610, "lon": -73.935242 },
+                { "lat": 40.740610, "lon": -73.925242 },
+                { "lat": 40.730610, "lon": -73.925242 }
+            ]
+        
+    }
+		}]
+}
+}
+}
+```
+
 ### GeoMultiPolygon
 
 Search within multiple geo polygons.
