@@ -157,7 +157,7 @@ The stemmer implements a sophisticated rule-based approach, similar to the Porte
 
 In summary, this file ensures that a search query like "relational database performance" correctly matches a document containing phrases like "related database operations" by consistently reducing all those complex words to their shared linguistic roots.
 
-## MatchPhrase
+### MatchPhrase
 
 ```json
 {
