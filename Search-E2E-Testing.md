@@ -1392,3 +1392,66 @@ response example:
   ]
 }
 ```
+
+###  Bucket Script
+
+intra-bucket pipeline metric
+
+```json
+{
+	"query": {
+  "index": "classified-ad-location-category",
+	"composite": {
+		"location": "detroit",
+		"category": "vehicle"
+	},
+  "aggs": {
+    "name": "stats_by_category",
+      "groupBy": ["category"],
+      "metrics": [
+        {
+          "type": "sum",
+          "fields": {
+            "price": "total_price"
+          },
+          "resultName": "total_price"
+        },
+        {
+          "type": "sum",
+          "fields": {
+            "views": "total_views"
+          },
+          "resultName": "total_views"
+        },
+        {
+          "type": "bucket_script",
+          "resultName": "value_per_view",
+          "script": "{{ div .total_price .total_views }}",
+          "bucketsPath": {
+            "total_price": "total_price",
+            "total_views": "total_views"
+          }
+        }
+      ]
+    }
+}
+}
+```
+
+response example:
+```json
+{
+  "name": "stats_by_category",
+  "buckets": [
+    {
+      "key": "vehicle",
+      "count": 4,
+      "metrics": {
+        "total_price": 100000,
+        "total_views": 4800,
+        "value_per_view": 20.833333333333332
+      }
+    }
+  ]
+}
+```
