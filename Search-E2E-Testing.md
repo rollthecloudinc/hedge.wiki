@@ -853,6 +853,52 @@ A subquery can be used with a IN or NOT IN operation. You specify the result fie
 }
 ```
 
+## Post Filtering
+
+```json
+{
+  "query": {
+  "index": "classified-ad-location-category",
+	"composite": {
+		"location": "detroit",
+		"category": "vehicle"
+	 },
+	"postFilter": {
+	  "all": [
+		{
+		  "filter": {
+		     "field": "price",
+				"value": "25000"
+	    }
+	  }
+		]	
+	}
+	}}
+```
+
+## Faceting
+
+```json
+{
+  "query": {
+  "index": "classified-ad-location-category",
+	"composite": {
+		"location": "detroit",
+		"category": "vehicle"
+	 },
+  "facetingAggs": {
+    "categories": {
+      "type": "terms",
+      "groupBy": ["category"]
+    },
+    "promotion_status": {
+      "type": "terms",
+      "groupBy": ["isPromoted"]
+    }
+  }
+	}}
+```
+
 ## Aggregations
 
 You can use an optional group by field(s) with metrics to calculate per group and get buckets back with the aggregated statistical data.
@@ -1522,7 +1568,7 @@ example response:
           }
         }
       ],
-      "PipelineMetrics": {
+      "pipelineMetrics": {
         "category_efficiency_stats": {
           "avg": 0.192,
           "count": 1,
