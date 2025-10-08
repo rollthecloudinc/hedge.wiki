@@ -866,7 +866,7 @@ You can use an optional group by field(s) with metrics to calculate per group an
 		"category": "Vehicle"
 	},
 "aggs": {
-      "name": "status_breakdown",
+     "status_breakdown": {
       "groupBy": ["status"], 
       "metrics": [
         {
@@ -892,8 +892,9 @@ You can use an optional group by field(s) with metrics to calculate per group an
               "price": "highestPricedItem"
             }
           }
+				
         ]
-      }}
+      }}}
 }
 }
 ```
@@ -901,21 +902,21 @@ You can use an optional group by field(s) with metrics to calculate per group an
 Example Response
 ```json
 {
-  "name": "status_breakdown",
+  "name": "",
   "buckets": [
     {
       "key": "active",
-      "count": 2,
+      "count": 3,
       "metrics": {
-        "averagePriceByStatus": 20650
+        "averagePriceByStatus": 25433.333333333332
       },
       "buckets": [
         {
           "key": "true",
-          "count": 1,
+          "count": 2,
           "metrics": {
             "highestPricedItem": 38500,
-            "totalViewsForPromotionType": 4500
+            "totalViewsForPromotionType": 5700
           }
         },
         {
@@ -945,7 +946,8 @@ Example Response
         }
       ]
     }
-  ]
+  ],
+  "PipelineMetrics": {}
 }
 ```
 
