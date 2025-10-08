@@ -1457,3 +1457,81 @@ response example:
   ]
 }
 ```
+
+### Pipeline Stats
+
+```json
+{
+    "query": {
+  "index": "classified-ad-location-category",
+	"composite": {
+		"location": "detroit",
+		"category": "vehicle"
+	},
+    "aggs": {
+        "group_by_category": {
+						"groupBy": ["category"],
+            "metrics": [
+                
+                {
+                    "type": "avg",
+                    "fields": { "price": "average_price"},
+                    "resultName": "average_price"
+                },
+               {
+                    "type": "sum",
+                    "fields": { "views": "total_views" },
+                    "resultName": "total_views"
+                },
+	                {
+                    "type": "bucket_script",
+                    "bucketsPath": {
+                        "views": "total_views",
+                        "price": "average_price"
+                    },
+                    "script": "{{ div .views .price }}",
+                    "resultName": "views_per_dollar_ratio"
+                }
+            ]
+        },
+        "category_efficiency_stats": {
+            "type": "stats_bucket",
+            "path": "group_by_category>views_per_dollar_ratio" 
+        }
+		}}
+}
+```
+
+example response:
+```json
+{
+  "statusCode": 200,
+  "totalHits": 0,
+  "isAggregation": true,
+  "aggregationResults": {
+    "group_by_category": {
+      "name": "",
+      "buckets": [
+        {
+          "key": "vehicle",
+          "count": 4,
+          "metrics": {
+            "average_price": 25000,
+            "total_views": 4800,
+            "views_per_dollar_ratio": 0.192
+          }
+        }
+      ],
+      "PipelineMetrics": {
+        "category_efficiency_stats": {
+          "avg": 0.192,
+          "count": 1,
+          "max": 0.192,
+          "min": 0.192,
+          "sum": 0.192
+        }
+      }
+    }
+  }
+}
+```
