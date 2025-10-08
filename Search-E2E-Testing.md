@@ -899,6 +899,32 @@ A subquery can be used with a IN or NOT IN operation. You specify the result fie
 	}}
 ```
 
+response data:
+```json
+{
+  "statusCode": 200,
+  "totalHits": 4,
+  "isAggregation": false,
+  "hits": [
+...
+  ],
+  "facetingResults": {
+    "categories": [
+      {
+        "key": "vehicle",
+        "count": 4
+      }
+    ],
+    "promotion_status": [
+      {
+        "key": "true",
+        "count": 4
+      }
+    ]
+  }
+}
+```
+
 ## Aggregations
 
 You can use an optional group by field(s) with metrics to calculate per group and get buckets back with the aggregated statistical data.
