@@ -1607,3 +1607,82 @@ example response:
   }
 }
 ```
+
+## Dynamic Path Mapping
+
+Fields can have a suffix or prefix of *, **, **, etc. to match against a field at a specific depth (prefix) or match against a field within an entire hierarchy ie. depth1, depth2, depth 3.
+
+Example, matches feedback even though feedback is actually nested one level deep in an array of objects. The one * as a suffix means match feedback field either at depth 0 (root) or depth 1.
+
+request:
+```json
+{
+  "query": {
+  "index": "classified-ad-location-category",
+	"composite": {
+		"location": "detroit",
+		"category": "Vehicle"
+	},
+    "bool": {
+      "one": [
+        {
+          "matchPhrase": {
+            "field": "feedback*",
+            "value": "ennie meenie miie",
+						"slop": 3,
+						"fuzziness": 1
+          }
+				}
+      ]
+    }
+  }
+}
+```
+
+result:
+```json
+{
+  "statusCode": 200,
+  "totalHits": 1,
+  "isAggregation": false,
+  "hits": [
+    {
+      "_score": 7.5,
+      "category": "Vehicle",
+      "coordinates": {
+        "lat": 42.3314,
+        "lon": -83.0458
+      },
+      "datePosted": "2024-09-01T10:00:00Z",
+      "description": "Excellent condition, always garaged. Must see!",
+      "id": "79378c64-a10a-11f0-b4bd-124dcbc6d096",
+      "isPromoted": true,
+      "location": "detroit",
+      "price": 35000,
+      "rating": 4.8,
+      "reviews": [
+        {
+          "feedback": "blah blah blah",
+          "reviewRating": 1
+        },
+        {
+          "feedback": "hello world",
+          "reviewRating": 3
+        },
+        {
+          "feedback": "ennie meenie miie moe",
+          "reviewRating": 2
+        }
+      ],
+      "seller": {
+        "isVerified": true,
+        "joinDate": "2022-01-15T00:00:00Z"
+      },
+      "status": "active",
+      "title": "2020 Ford Mustang GT - Low Miles",
+      "userId": "44e8b438-a061-70ca-faa7-3d3e93c015cb",
+      "views": 1200
+    }
+  ]
+}
+```
