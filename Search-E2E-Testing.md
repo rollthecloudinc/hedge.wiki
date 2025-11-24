@@ -1129,7 +1129,7 @@ Supports building a date histogram.
 		"category": "Vehicle"
 	},
     "aggs": {
-      "name": "monthly_activity",
+      "monthly_activity": {
       "dateHistogram": {
         "field": "datePosted",
         "interval": "month"
@@ -1142,7 +1142,7 @@ Supports building a date histogram.
           }
         }
       ]
-    }
+    }}
   }
 }
 ```
