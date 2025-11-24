@@ -123,7 +123,7 @@ not: @todo
 
 ### Match
 
-The Match condition is used when you need to perform full or partial text searching on a field. Unlike a simple equality check, Match looks for patterns within the string. You'd use this to see if a document's title or description contains a certain keyword, starts with a specific prefix, or adheres to a complex regular expression. For example, finding all ads where the title contains the word "Luxury" or starts with "2024".
+The Match condition is used when you need to perform full or partial text searching on a field. Unlike a simple equality check, Match looks for patterns within the string. You'd use this to see if a document's title or description contains a certain keyword, starts with a specific prefix, or adheres to a complex regular expression. For example, finding all ads where the title contains the word "Luxury" or starts with "2024". Supports dynamic path mapping.
 
 Advanced Text Analysis Pipeline used to preprocess both user search queries and document content to improve relevance and search recall.
 
@@ -158,6 +158,8 @@ The stemmer implements a sophisticated rule-based approach, similar to the Porte
 In summary, this file ensures that a search query like "relational database performance" correctly matches a document containing phrases like "related database operations" by consistently reducing all those complex words to their shared linguistic roots.
 
 ### MatchPhrase
+
+Match a series of words making up a phrase. This also supports dynamic path mapping.
 
 ```json
 {
