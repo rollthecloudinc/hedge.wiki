@@ -940,7 +940,7 @@ You can use an optional group by field(s) with metrics to calculate per group an
         }
       ],
       "aggs": { 
-        "name": "promotion_breakdown",
+        "promotion_breakdown": {
         "groupBy": ["isPromoted"],
         "metrics": [
           {
@@ -957,7 +957,7 @@ You can use an optional group by field(s) with metrics to calculate per group an
           }
 				
         ]
-      }}}
+      }}}}
 }
 }
 ```
