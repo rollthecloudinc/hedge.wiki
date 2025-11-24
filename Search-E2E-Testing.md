@@ -863,7 +863,7 @@ A subquery can be used with a IN or NOT IN operation. You specify the result fie
 	  "all": [
 		{
 		  "filter": {
-		     "field": "price",
+		     "field": "price*",
 				"value": "25000"
 	    }
 	  }
