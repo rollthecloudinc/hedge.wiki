@@ -1188,7 +1188,7 @@ Note: group by is not required using top level grouping.
       "all": []
     },
     "aggs": {
-      "name": "global_metrics",
+      "global_metrics": {
       "metrics": [
         {
           "type": "cardinality",
@@ -1209,7 +1209,7 @@ Note: group by is not required using top level grouping.
           }
         }
       ]
-    }
+    }}
   }
 }
 ```
