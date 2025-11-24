@@ -187,7 +187,30 @@ Match a series of words making up a phrase. This also supports dynamic path mapp
 
 ### Filter
 
-The Filter condition is the workhorse for comparing a field's value against a static standard, primarily using relational operators. It is designed to work efficiently with numeric and temporal data by parsing the field value as a number. This is the condition you use for standard inequality checks like finding all items where the views count is > (greater than) 500 or the rating is <= (less than or equal to) 4.5.
+The Filter condition is the workhorse for comparing a field's value against a static standard, primarily using relational operators. It is designed to work efficiently with numeric and temporal data by parsing the field value as a number. This is the condition you use for standard inequality checks like finding all items where the views count is > (greater than) 500 or the rating is <= (less than or equal to) 4.5. Supports dynamic path mapping.
+
+example
+```json
+{
+  "query": {
+  "index": "classified-ad-location-category",
+	"composite": {
+		"location": "detroit",
+		"category": "vehicle"
+	 },
+	"bool": {
+		"all": [
+			{
+				"filter": {
+					"field": "price",
+					"value": "25000"
+				}
+			}
+		]
+	}
+	}
+}
+```
 
 ### Term
 
