@@ -340,6 +340,8 @@ Example Response:
 
 ### GeoPolygon
 
+Search within a geographic polygon. Does not support dynamic path mapping. For dynamic path mapping use geo multi polygon instead which does support dynamic path mapping.
+
 ```
   {"query": {
   "index": "classified-ad-location-category",
@@ -368,7 +370,7 @@ Example Response:
 
 ### GeoMultiPolygon
 
-Search within multiple geo polygons.
+Search within multiple geo polygons. Supports dynamic path mapping using *field or field*
 
 ```
   {"query": {
@@ -403,6 +405,8 @@ Search within multiple geo polygons.
 ```
 
 ### GeoLine
+
+Search distance from a geographical line. Supports dynamic path mapping.
 
 ```json
 {
@@ -1332,29 +1336,20 @@ Aggregate against documents nested in sub arrays.
 		"category": "vehicle"
 	},
     "aggs": {
-			  "name": "reviews",
+			  "reviews": {
         "path": "reviews", 
-        "subAggs": {
+        "aggs": {
           "ratings_breakdown": {
             "groupBy": ["reviewRating"],
-            "metrics": [
-              {
-                "name": "total_reviews",
-                "type": "count",
-                "field": "reviewRating"
-              }
-            ],
-            "aggs": {
               "top_reviews": {
                 "topHits": {
                   "size": 1,
                   "source": ["reviewRating", "feedback"]
                 }
-              }
             }
           }
         }
-    }
+    }}
   }
 }
 ```
