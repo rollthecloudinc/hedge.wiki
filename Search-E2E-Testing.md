@@ -1248,7 +1248,7 @@ Bucket the top hits of the aggregation.
       "all": []
     },
     "aggs": {
-      "name": "ads_by_status",
+      "ads_by_status": {
       "groupBy": ["status"],
       "metrics": [
         {
@@ -1272,7 +1272,7 @@ Bucket the top hits of the aggregation.
         ],
         "source": ["title", "price", "views"]
       }
-    }
+    }}
   }
 }
 ```
