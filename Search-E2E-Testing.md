@@ -824,20 +824,11 @@ A subquery can be used with a IN or NOT IN operation. You specify the result fie
 									},
 									"bool": {
 										"one": [
-											{
-												"bool": {
-													"all": [
-														{
+{
 															"term": {
 																"field": "id",
-  															"value": "52214085-9531-11f0-8542-fe0add70a39d",
-																"modifiers": {
-																	"operation": 0
-																}
+  															"value": "52214085-9531-11f0-8542-fe0add70a39d"
 															}
-														}
-													]
-												}
 											}
 										]
 									}								
