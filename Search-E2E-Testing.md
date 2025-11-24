@@ -1027,7 +1027,7 @@ You can define your buckets using ranges and have the data distributed between e
 		"category": "Vehicle"
 	},
     "aggs": {
-      "name": "ProductAnalyticsByCategory",
+      "ProductAnalyticsByCategory": {
       "groupBy": ["category"],
       "metrics": [
         {
@@ -1053,12 +1053,12 @@ You can define your buckets using ranges and have the data distributed between e
         }
       ],
       "aggs": {
-        "name": "PriceDistribution",
+        "PriceDistribution": {
         "rangeBuckets": {
           "price": [
             { "key": "lowCost", "from": 0.0, "to": 50.0 },
             { "key": "midRange", "from": 50.0, "to": 200.0 },
-            { "key": "highEnd", "from": 200.0, "to": 10000.0 }
+            { "key": "highEnd", "from": 200.0, "to": 100000.0 }
           ]
         },
         "metrics": [
@@ -1067,8 +1067,8 @@ You can define your buckets using ranges and have the data distributed between e
             "fields": { "id": "itemCount" }
           }
         ]
-      }
-    }
+      }}
+    }}
   }
 }
 ```
