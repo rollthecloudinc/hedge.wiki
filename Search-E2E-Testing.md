@@ -214,7 +214,29 @@ example
 
 ### Term
 
-The Term condition is the simplest and most fundamental filter, used for exact-value matching and set membership checks. It treats all field values and comparison values as atomic strings, making it fast for lookup. You use Term to find documents where the status = "active" or where the category is in a list of values like ["vehicle", "sporting"]. Crucially, Term is also the condition that enables nested queries, as it checks if a local field value is in the set of results returned by an entirely separate subquery.
+The Term condition is the simplest and most fundamental filter, used for exact-value matching and set membership checks. It treats all field values and comparison values as atomic strings, making it fast for lookup. You use Term to find documents where the status = "active" or where the category is in a list of values like ["vehicle", "sporting"]. Crucially, Term is also the condition that enables nested queries, as it checks if a local field value is in the set of results returned by an entirely separate subquery. See subquery for details. This also supports dynamic path mapping.
+
+```json
+{
+  "query": {
+  "index": "classified-ad-location-category",
+	"composite": {
+		"location": "detroit",
+		"category": "vehicle"
+	 },
+	"bool": {
+		"all": [
+			{
+				"term": {
+					"field": "status",
+					"value": "active"
+				}
+			}
+		]
+	}
+	}
+}
+```
 
 ### Range
 
