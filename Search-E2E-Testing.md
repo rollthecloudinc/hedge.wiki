@@ -643,7 +643,7 @@ Query:
           "all": [
             {
               "term": {
-                "field": "id",
+                "field": "id*",
                 "value": "52214085-9531-11f0-8542-fe0add70a39d",
                 "modifiers": {
                   "operation": 0
