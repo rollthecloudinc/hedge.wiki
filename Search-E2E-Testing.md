@@ -171,9 +171,10 @@ In summary, this file ensures that a search query like "relational database perf
       "one": [
         {
           "matchPhrase": {
-            "field": "description",
-            "value": "clean miles",
-						"slop": 3
+            "field": "feedback*",
+            "value": "ennie meenie miie",
+						"slop": 3,
+						"fuzziness": 1
           }
 				}
       ]
@@ -1400,7 +1401,7 @@ Write your own metrics scripts using go template syntax.
             ]
         },
         "aggs": {
-            "name": "Category_Weighted_Value",
+            "Category_Weighted_Value": {
             "groupBy": ["category"],
             "metrics": [
                 {
@@ -1412,7 +1413,7 @@ Write your own metrics scripts using go template syntax.
                     }
                 }
             ]
-        }
+        }}
     }
 }
 ```
@@ -1428,10 +1429,12 @@ Write your own metrics scripts using go template syntax.
 		"category": "Vehicle"
 	},
   "aggs": {
+		"av": {
 		"groupby": ["category"],
     "metrics": [
       {"type": "avg", "path": "reviews", "fields": {"reviewRating": "avg_review_rating"}}
     ]
+		}
   }
 	}
 }
@@ -1466,7 +1469,7 @@ intra-bucket pipeline metric
 		"category": "vehicle"
 	},
   "aggs": {
-    "name": "stats_by_category",
+    "stats_by_category": {
       "groupBy": ["category"],
       "metrics": [
         {
@@ -1493,7 +1496,7 @@ intra-bucket pipeline metric
           }
         }
       ]
-    }
+    }}
 }
 }
 ```
