@@ -135,3 +135,25 @@ CREATE TABLE reviews (
     FOREIGN KEY (users_id) REFERENCES users(id)
 );
 ```
+
+```sql
+-- Insert into users table
+INSERT INTO users (name, username, email) VALUES
+('Alice Johnson', 'alice_j', 'alice@example.com'), -- id=1
+('Bob Smith', 'bob_s', 'bob@example.com'),       -- id=2
+('Charlie Brown', 'charlie_b', 'charlie@example.com'); -- id=3
+
+-- Insert into artifacts table
+INSERT INTO artifacts (users_id, name, description) VALUES
+(1, 'Ancient Vase', 'A relic from the 3rd century.'), -- id=1, Owned by Alice (id 1)
+(2, 'Digital Art Piece', 'A unique NFT graphic.'), -- id=2, Owned by Bob (id 2)
+(1, 'Old Map', 'A detailed chart of the coast.'); -- id=3, Owned by Alice (id 1)
+
+-- Insert into reviews table
+-- Assuming artifact IDs 1, 2, 3 were assigned above.
+INSERT INTO reviews (artifacts_id, users_id, feedback, rating, review_date) VALUES
+(1, 1, 'Absolutely stunning artifact.', 5, '2025-10-01'),
+(2, 2, 'Good concept, needs refinement.', 3, '2025-10-05'),
+(1, 3, 'A must-see item.', 5, '2025-10-10'),
+(3, 1, 'Very interesting historical document.', 4, '2025-10-15');
+```
