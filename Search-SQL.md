@@ -107,3 +107,31 @@ response:
   "message": "SQL query for owner rollthecloudinc/hedge-objects successfully generated."
 }
 ```
+
+```sql
+CREATE TABLE users (
+    id INT PRIMARY KEY AUTO_INCREMENT, -- Auto-incrementing Primary Key
+    name VARCHAR(100) NOT NULL,
+    username VARCHAR(100) UNIQUE,
+    email VARCHAR(255) UNIQUE
+);
+
+CREATE TABLE artifacts (
+    id INT PRIMARY KEY AUTO_INCREMENT, -- Auto-incrementing Primary Key
+    users_id INT,                      -- Foreign key to users.id
+    name VARCHAR(255) NOT NULL,
+    description TEXT,
+    FOREIGN KEY (users_id) REFERENCES users(id)
+);
+
+CREATE TABLE reviews (
+    id INT PRIMARY KEY AUTO_INCREMENT, -- Auto-incrementing Primary Key
+    artifacts_id INT,                  -- Foreign key to artifacts.id
+    users_id INT,                      -- Foreign key to users.id
+    feedback TEXT,
+    rating INT,
+    review_date DATE,
+    FOREIGN KEY (artifacts_id) REFERENCES artifacts(id),
+    FOREIGN KEY (users_id) REFERENCES users(id)
+);
+```
